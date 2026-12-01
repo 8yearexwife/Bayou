@@ -414,3 +414,170 @@ button {
 .topnav a.active {
     color: var(--green);
 }
+
+
+/* ==========================================
+   BAYOU THEME TOGGLE
+========================================== */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #D9DFD5;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: #E9EBDD;
+}
+
+/* ==========================================
+   DARK MODE COLORS
+========================================== */
+
+:root[data-theme="dark"] {
+    --green: #A5C4A5;
+    --cream: #303633;
+    --dark: #F4E9D6;
+    --white: #3B443F;
+}
+
+/* MAIN PAGE */
+
+:root[data-theme="dark"] body {
+    background: #303633;
+    color: #F4E9D6;
+}
+
+/* TOP NAVIGATION */
+
+:root[data-theme="dark"] .topbar {
+    background: #303633;
+}
+
+:root[data-theme="dark"] .topnav a,
+:root[data-theme="dark"] #logoutButton {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+    border-color: #64736A;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+    background: #4B5650;
+}
+
+/* WELCOME */
+
+:root[data-theme="dark"] .welcome h1,
+:root[data-theme="dark"] .welcome > p:last-child {
+    color: #F4E9D6;
+}
+
+/* INBOX */
+
+:root[data-theme="dark"] .inbox {
+    background: #3B443F;
+}
+
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .empty-inbox h3 {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .empty-inbox p {
+    color: #C5CEC5;
+}
+
+/* CONVERSATION CARDS */
+
+:root[data-theme="dark"] .conversation-card {
+    background: #303633;
+    border-color: #4B5650;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .conversation-card:hover {
+    background: #465149;
+}
+
+:root[data-theme="dark"] .conversation-card span {
+    color: #C5CEC5;
+}
+
+/* FRIEND SELECTOR MODAL */
+
+:root[data-theme="dark"] .friend-selector-box {
+    background: #3B443F;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .selector-header h2,
+:root[data-theme="dark"] .selector-description,
+:root[data-theme="dark"] .conversation-friend-name {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .selector-description {
+    opacity: 0.85;
+}
+
+:root[data-theme="dark"] #closeFriendSelector {
+    background: #4B5650;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .conversation-friend-option {
+    background: #303633;
+    border-color: #4B5650;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .conversation-friend-option:has(input:checked) {
+    background: #46584B;
+    border-color: #A5C4A5;
+}
+
+:root[data-theme="dark"] .conversation-friend-avatar {
+    background: #4B5650;
+}
+
+:root[data-theme="dark"] #cancelConversationButton {
+    background: #4B5650;
+    color: #F4E9D6;
+}
+
+/* BOTTOM NAVIGATION */
+
+:root[data-theme="dark"] .bottom-nav {
+    background: #3B443F;
+    border-color: #4B5650;
+}
+
+:root[data-theme="dark"] .bottom-nav a {
+    color: #D0D8D0;
+}
+
+:root[data-theme="dark"] .bottom-nav a.active {
+    color: #A5C4A5;
+}
+
+/* STATUS MESSAGES */
+
+:root[data-theme="dark"] #statusMessage {
+    color: #F4E9D6;
+}
