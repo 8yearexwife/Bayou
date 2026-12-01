@@ -15,10 +15,19 @@
 <body>
 
     <!-- TOP NAVIGATION -->
-    <header class="topbar">
-        <a href="chat.html" class="logo">bayou 🐊</a>
-    </header>
+  <header class="topbar">
+    <a href="chat.html" class="logo">bayou 🐊</a>
 
+    <div class="navbar-actions">
+        <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch theme"
+        >🌙</button>
+    </div>
+</header>
     <main class="profile-container">
 
         <!-- PROFILE HEADER -->
@@ -152,6 +161,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
     <script src="profile.js"></script>
+    <script src="theme.js"></script>
 
 </body>
 </html>
