@@ -1,0 +1,558 @@
+
+const client = window.supabaseClient;
+
+const chatroom = document.querySelector(".chatroom");
+const conversationId = new URLSearchParams(window.location.search).get("id");
+
+const conversationTitle = document.getElementById("conversationTitle");
+const conversationSubtitle = document.getElementById("conversationSubtitle");
+const messageList = document.getElementById("messageList");
+const messageForm = document.getElementById("messageForm");
+const messageInput = document.getElementById("messageInput");
+const sendMessageButton = document.getElementById("sendMessageButton");
+const conversationStatus = document.getElementById("conversationStatus");
+
+const conversationList = document.getElementById("conversationList");
+const conversationMembers = document.getElementById("conversationMembers");
+const memberCount = document.getElementById("memberCount");
+
+const toggleConversationSidebar = document.getElementById("toggleConversationSidebar");
+const toggleMobileConversations = document.getElementById("toggleMobileConversations");
+const toggleMembersSidebar = document.getElementById("toggleMembersSidebar");
+const closeMembersSidebar = document.getElementById("closeMembersSidebar");
+const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+let currentUser = null;
+let currentProfile = null;
+let activeChannel = null;
+let memberProfiles = [];
+
+
+/* STARTUP */
+
+async function startConversationPage() {
+    if (!conversationId) {
+        window.location.href = "chat.html";
+        return;
+    }
+
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    currentUser = data.user;
+
+    const { data: profile } = await client
+        .from("profiles")
+        .select("id, username, avatar_url")
+        .eq("id", currentUser.id)
+        .single();
+
+    currentProfile = profile;
+
+    await loadConversation();
+    await loadConversationSidebar();
+    await loadMessages();
+    subscribeToMessages();
+}
+
+
+/* LOAD CURRENT CONVERSATION */
+
+async function loadConversation() {
+    const { data: conversation, error } = await client
+        .from("conversations")
+        .select("id, is_group, title")
+        .eq("id", conversationId)
+        .single();
+
+    if (error || !conversation) {
+        conversationStatus.textContent =
+            "We couldn't find this conversation or you don't have access to it.";
+        return;
+    }
+
+    const { data: members, error: memberError } = await client
+        .from("conversation_members")
+        .select("user_id")
+        .eq("conversation_id", conversationId);
+
+    if (memberError || !members) {
+        conversationStatus.textContent = "Couldn't load conversation members.";
+        return;
+    }
+
+    const memberIds = members.map(member => member.user_id);
+
+    const { data: profiles } = await client
+        .from("profiles")
+        .select("id, username, avatar_url")
+        .in("id", memberIds);
+
+    memberProfiles = profiles || [];
+
+    const otherMembers = memberProfiles.filter(
+        profile => profile.id !== currentUser.id
+    );
+
+    let title = conversation.title;
+
+    if (!title) {
+        title = otherMembers
+            .map(profile => profile.username)
+            .join(", ");
+    }
+
+    conversationTitle.textContent = title || "Your conversation";
+    conversationSubtitle.textContent =
+        `${members.length} ${members.length === 1 ? "member" : "members"} in this conversation`;
+
+    renderMembers(memberProfiles);
+}
+
+
+/* MEMBER LIST */
+
+function renderMembers(profiles) {
+    conversationMembers.innerHTML = "";
+
+    memberCount.textContent =
+        `${profiles.length} ${profiles.length === 1 ? "member" : "members"}`;
+
+    profiles.forEach(profile => {
+        const item = document.createElement("div");
+        item.className = "member-card";
+
+        const avatar = document.createElement("div");
+        avatar.className = "member-avatar";
+
+        if (profile.avatar_url) {
+            const image = document.createElement("img");
+            image.src = profile.avatar_url;
+            image.alt = "";
+            avatar.appendChild(image);
+        } else {
+            avatar.textContent = profile.username?.charAt(0).toUpperCase() || "?";
+        }
+
+        const details = document.createElement("div");
+        details.className = "member-details";
+
+        const name = document.createElement("span");
+        name.className = "member-name";
+        name.textContent = profile.username || "Bayou member";
+
+        const label = document.createElement("span");
+        label.className = "member-label";
+        label.textContent =
+            profile.id === currentUser.id ? "You" : "Member";
+
+        details.append(name, label);
+        item.append(avatar, details);
+        conversationMembers.appendChild(item);
+    });
+}
+
+
+/* LOAD CONVERSATION LIST */
+
+async function loadConversationSidebar() {
+    const { data: memberships, error } = await client
+        .from("conversation_members")
+        .select("conversation_id")
+        .eq("user_id", currentUser.id);
+
+    if (error || !memberships) {
+        conversationList.textContent = "Couldn't load conversations.";
+        return;
+    }
+
+    const ids = [...new Set(memberships.map(item => item.conversation_id))];
+
+    if (ids.length === 0) {
+        conversationList.textContent = "No conversations yet.";
+        return;
+    }
+
+    const { data: conversations, error: conversationError } = await client
+        .from("conversations")
+        .select("id, is_group, title, updated_at")
+        .in("id", ids)
+        .order("updated_at", { ascending: false });
+
+    if (conversationError || !conversations) {
+        conversationList.textContent = "Couldn't load conversations.";
+        return;
+    }
+
+    const { data: allMembers } = await client
+        .from("conversation_members")
+        .select("conversation_id, user_id")
+        .in("conversation_id", ids);
+
+    const profileIds = [
+        ...new Set((allMembers || []).map(member => member.user_id))
+    ];
+
+    const { data: profiles } = await client
+        .from("profiles")
+        .select("id, username")
+        .in("id", profileIds);
+
+    conversationList.innerHTML = "";
+
+    conversations.forEach(conversation => {
+        const conversationMemberIds = (allMembers || [])
+            .filter(member => member.conversation_id === conversation.id)
+            .map(member => member.user_id);
+
+        const otherNames = (profiles || [])
+            .filter(profile =>
+                conversationMemberIds.includes(profile.id) &&
+                profile.id !== currentUser.id
+            )
+            .map(profile => profile.username);
+
+        const title = conversation.title ||
+            otherNames.join(", ") ||
+            "Your conversation";
+
+        const button = document.createElement("button");
+        button.className = "conversation-list-item";
+
+        if (conversation.id === conversationId) {
+            button.classList.add("active");
+        }
+
+        const name = document.createElement("span");
+        name.className = "conversation-list-name";
+        name.textContent = title;
+
+        const preview = document.createElement("span");
+        preview.className = "conversation-list-preview";
+        preview.textContent = conversation.is_group
+            ? "Group conversation"
+            : "Private conversation";
+
+        button.append(name, preview);
+
+        button.addEventListener("click", () => {
+            window.location.href =
+                `conversation.html?id=${conversation.id}`;
+        });
+
+        conversationList.appendChild(button);
+    });
+}
+
+
+/* LOAD MESSAGES */
+
+async function loadMessages() {
+    const { data: messages, error } = await client
+        .from("messages")
+        .select("id, conversation_id, sender_id, content, created_at")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true });
+
+    if (error) {
+        conversationStatus.textContent = "Couldn't load messages.";
+        return;
+    }
+
+    const senderIds = [...new Set(messages.map(message => message.sender_id))];
+
+    let senderProfiles = [];
+
+    if (senderIds.length > 0) {
+        const { data: profiles } = await client
+            .from("profiles")
+            .select("id, username, avatar_url")
+            .in("id", senderIds);
+
+        senderProfiles = profiles || [];
+    }
+
+    messageList.innerHTML = "";
+
+    if (messages.length === 0) {
+        const welcome = document.createElement("div");
+        welcome.className = "chatroom-welcome";
+
+        const gator = document.createElement("div");
+        gator.className = "welcome-gator";
+        gator.textContent = "🐊";
+
+        const heading = document.createElement("h2");
+        heading.textContent = "Welcome to the bayou.";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = "This is where your conversation begins.";
+
+        welcome.append(gator, heading, paragraph);
+        messageList.appendChild(welcome);
+        return;
+    }
+
+    messages.forEach(message => {
+        const sender = senderProfiles.find(
+            profile => profile.id === message.sender_id
+        );
+
+        renderMessage(message, sender);
+    });
+
+    scrollToBottom();
+}
+
+
+/* DISPLAY ONE MESSAGE */
+
+
+function renderMessage(message, sender) {
+    const isOwnMessage = message.sender_id === currentUser.id;
+
+    const wrapper = document.createElement("article");
+    wrapper.className = isOwnMessage ? "message own-message" : "message";
+    wrapper.dataset.messageId = message.id;
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+
+    if (sender?.avatar_url) {
+        const image = document.createElement("img");
+        image.src = sender.avatar_url;
+        image.alt = "";
+        avatar.appendChild(image);
+    } else {
+        avatar.textContent =
+            sender?.username?.charAt(0).toUpperCase() || "?";
+    }
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const header = document.createElement("div");
+    header.className = "message-meta";
+
+    const username = document.createElement("strong");
+    username.textContent = sender?.username || "Bayou member";
+
+    const time = document.createElement("time");
+    const date = new Date(message.created_at);
+
+    time.dateTime = message.created_at;
+    time.textContent = date.toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit"
+    });
+
+    header.append(username, time);
+
+    const text = document.createElement("p");
+    text.className = "message-text";
+    text.textContent = message.content;
+
+    content.append(header, text);
+
+    // Delete button appears only on your own messages.
+    if (isOwnMessage) {
+        const actions = document.createElement("div");
+        actions.className = "message-actions";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-message-button";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", () => {
+            deleteMessage(message.id, wrapper);
+        });
+
+        actions.appendChild(deleteButton);
+        content.appendChild(actions);
+    }
+
+    wrapper.append(avatar, content);
+    messageList.appendChild(wrapper);
+}
+
+
+/* SEND MESSAGE */
+
+messageForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const content = messageInput.value.trim();
+
+    if (!content || !currentUser) return;
+
+    sendMessageButton.disabled = true;
+    conversationStatus.textContent = "";
+
+    const { error } = await client
+        .from("messages")
+        .insert({
+            conversation_id: conversationId,
+            sender_id: currentUser.id,
+            content: content
+        });
+
+    sendMessageButton.disabled = false;
+
+    if (error) {
+        conversationStatus.textContent =
+            "Your message couldn't be sent. Please try again.";
+        return;
+    }
+
+    messageInput.value = "";
+    messageInput.style.height = "auto";
+
+    await loadMessages();
+
+    await client
+        .from("conversations")
+        .update({ updated_at: new Date().toISOString() })
+        .eq("id", conversationId);
+});
+
+
+/* ENTER TO SEND, SHIFT + ENTER FOR NEW LINE */
+
+messageInput.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        messageForm.requestSubmit();
+    }
+});
+
+messageInput.addEventListener("input", () => {
+    messageInput.style.height = "auto";
+    messageInput.style.height =
+        `${Math.min(messageInput.scrollHeight, 130)}px`;
+});
+
+
+/* REALTIME MESSAGE UPDATES */
+
+
+function subscribeToMessages() {
+    if (activeChannel) {
+        client.removeChannel(activeChannel);
+    }
+
+    activeChannel = client
+        .channel(`conversation-${conversationId}`)
+        .on(
+            "postgres_changes",
+            {
+                event: "INSERT",
+                schema: "public",
+                table: "messages",
+                filter: `conversation_id=eq.${conversationId}`
+            },
+            (payload) => {
+                const message = payload.new;
+
+                // Avoid displaying a message twice.
+                if (document.querySelector(`[data-message-id="${message.id}"]`)) {
+                    return;
+                }
+
+                const sender = memberProfiles.find(
+                    profile => profile.id === message.sender_id
+                );
+
+                renderMessage(message, sender);
+                scrollToBottom();
+            }
+        )
+        .subscribe((status) => {
+            if (status === "SUBSCRIBED") {
+                console.log("Bayou live messaging connected.");
+            } else if (status === "CHANNEL_ERROR") {
+                console.error("Bayou messaging connection failed.");
+            }
+        });
+}
+
+
+
+/* SIDEBAR CONTROLS */
+
+toggleConversationSidebar.addEventListener("click", () => {
+    if (window.innerWidth <= 650) {
+        chatroom.classList.remove("mobile-left-open");
+    } else {
+        chatroom.classList.toggle("left-collapsed");
+    }
+});
+
+toggleMobileConversations.addEventListener("click", () => {
+    chatroom.classList.add("mobile-left-open");
+    chatroom.classList.remove("mobile-right-open");
+});
+
+toggleMembersSidebar.addEventListener("click", () => {
+    if (window.innerWidth <= 650) {
+        chatroom.classList.add("mobile-right-open");
+        chatroom.classList.remove("mobile-left-open");
+    } else {
+        chatroom.classList.toggle("right-collapsed");
+    }
+});
+
+closeMembersSidebar.addEventListener("click", () => {
+    if (window.innerWidth <= 650) {
+        chatroom.classList.remove("mobile-right-open");
+    } else {
+        chatroom.classList.add("right-collapsed");
+    }
+});
+
+sidebarBackdrop.addEventListener("click", () => {
+    chatroom.classList.remove("mobile-left-open", "mobile-right-open");
+});
+
+
+/* HELPERS */
+
+function scrollToBottom() {
+    messageList.scrollTop = messageList.scrollHeight;
+}
+
+
+/* CLEANUP */
+
+window.addEventListener("beforeunload", () => {
+    if (activeChannel) {
+        client.removeChannel(activeChannel);
+    }
+});
+
+
+startConversationPage();
+
+
+async function deleteMessage(messageId, messageElement) {
+    const confirmed = confirm("Delete this message? This cannot be undone.");
+
+    if (!confirmed) return;
+
+    const { error } = await client
+        .from("messages")
+        .delete()
+        .eq("id", messageId)
+        .eq("sender_id", currentUser.id);
+
+    if (error) {
+        conversationStatus.textContent = "Couldn't delete that message.";
+        return;
+    }
+
+    messageElement.remove();
+}
