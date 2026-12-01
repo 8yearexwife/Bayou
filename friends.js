@@ -13,6 +13,16 @@ const friendCount = document.getElementById("friendCount");
 const incomingRequests = document.getElementById("incomingRequests");
 const requestCount = document.getElementById("requestCount");
 
+// CREATE CLICKABLE PROFILE USERNAME
+function createProfileLink(username) {
+    const link = document.createElement("a");
+
+    link.textContent = "@" + username;
+    link.href = "profile.html?username=" + encodeURIComponent(username);
+    link.className = "profile-username-link";
+
+    return link;
+}
 
 // CURRENT USER
 async function getCurrentUser() {
@@ -68,8 +78,8 @@ searchForm?.addEventListener("submit", async (event) => {
         const card = document.createElement("div");
         card.className = "user-result";
 
-        const name = document.createElement("h3");
-        name.textContent = "@" + foundUser.username;
+       const name = document.createElement("h3");
+name.appendChild(createProfileLink(foundUser.username));
 
         const bio = document.createElement("p");
         bio.textContent = foundUser.bio || "Bayou member";
@@ -163,8 +173,8 @@ async function loadFriends() {
         const card = document.createElement("div");
         card.className = "friend-card";
 
-        const name = document.createElement("h3");
-        name.textContent = "@" + profile.username;
+       const name = document.createElement("h3");
+name.appendChild(createProfileLink(profile.username));
 
         const bio = document.createElement("p");
         bio.textContent = profile.bio || "Creative on Bayou";
@@ -317,7 +327,7 @@ async function loadIncomingRequests() {
         card.className = "request-card";
 
         const name = document.createElement("h3");
-        name.textContent = "@" + profile.username;
+name.appendChild(createProfileLink(profile.username));
 
         const bio = document.createElement("p");
         bio.textContent = profile.bio || "Creative on Bayou";
