@@ -1,14 +1,23 @@
 
-
-/* ==============================
+/* ==========================================
    BAYOU DASHBOARD
-   Poppins Typography
-   Forest Green / Cream Theme
-============================== */
+   Sleek • Compact • Forest Green
+========================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-/* GLOBAL RESET */
+/* GLOBAL */
+
+:root {
+    --green: #7D9D82;
+    --green-dark: #65866B;
+    --forest: #2E3A34;
+    --cream: #F4E9D6;
+    --card: #FEFDF9;
+    --text: #343B36;
+    --muted: #858B84;
+    --border: #E8E2D6;
+}
 
 * {
     margin: 0;
@@ -18,41 +27,42 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: #2E3A34;
-    color: #000000;
+    background: var(--forest);
+    color: var(--text);
     min-height: 100vh;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 button,
 input,
 textarea,
 select {
-    font-family: 'Poppins', sans-serif;
+    font-family: inherit;
 }
 
-button {
-    font-size: 13px;
-}
-
-/* ==============================
-   TOP NAVIGATION
-============================== */
+/* ==========================================
+   NAVIGATION
+========================================== */
 
 .navbar {
-    background: #F4E9D6;
-    margin: 8px;
-    padding: 17px 5%;
-    border-radius: 12px;
+    background: var(--cream);
+    margin: 10px auto;
+    width: calc(100% - 28px);
+    max-width: 1350px;
+    padding: 13px 25px;
+    border-radius: 11px;
+
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
+
+    border: 1px solid rgba(255,255,255,0.25);
 }
 
 .logo {
-    color: #7D9D82;
-    font-size: 25px;
+    color: var(--green);
+    font-size: 23px;
     font-weight: 700;
     letter-spacing: -1px;
     text-decoration: none;
@@ -62,213 +72,233 @@ button {
 .navbar nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 25px;
 }
 
 .navbar nav a {
-    color: #000000;
-    text-decoration: none;
-    font-size: 13px;
+    color: var(--text);
+    font-size: 12px;
     font-weight: 500;
+    text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .navbar nav a:hover,
 .navbar nav a.active {
-    color: #7D9D82;
+    color: var(--green-dark);
 }
 
 .logout-button {
     background: transparent;
-    border: 1px solid #7D9D82;
-    border-radius: 25px;
-    padding: 9px 18px;
-    color: #000000;
-    font-size: 12px;
-    font-weight: 500;
+    border: 1px solid var(--green);
+    border-radius: 20px;
+    padding: 8px 15px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
     cursor: pointer;
-    white-space: nowrap;
+    transition: all 0.2s ease;
 }
 
-/* ==============================
+.logout-button:hover {
+    background: var(--green);
+    color: white;
+}
+
+/* ==========================================
    MAIN DASHBOARD
-============================== */
+========================================== */
 
 .dashboard {
     width: 94%;
-    max-width: 1050px;
-    margin: 35px auto;
-    padding: 30px;
-    background: #F4E9D6;
-    border-radius: 16px;
+    max-width: 1150px;
+    margin: 20px auto 35px;
+    padding: 25px;
+
+    background: var(--cream);
+    border-radius: 14px;
 }
 
-/* WELCOME SECTION */
+/* ==========================================
+   WELCOME
+========================================== */
 
 .welcome {
-    padding: 15px 5px 25px;
+    padding: 8px 5px 22px;
 }
 
 .welcome h1 {
-    font-size: 26px;
+    font-size: 23px;
     font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.welcome p {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.7;
-}
-
-/* ==============================
-   POST CREATOR
-============================== */
-
-.post-creator {
-    background: #FEFDF9;
-    border-radius: 13px;
-    padding: 22px;
-    margin-bottom: 35px;
-}
-
-.creator-header h2 {
-    font-size: 18px;
-    font-weight: 600;
+    letter-spacing: -0.7px;
     margin-bottom: 5px;
 }
 
-.creator-header p {
+.welcome p {
     font-size: 12px;
-    font-weight: 400;
-    margin-bottom: 16px;
+    line-height: 1.6;
+    color: #666D65;
+}
+
+/* ==========================================
+   POST CREATOR
+========================================== */
+
+.post-creator {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 27px;
+}
+
+.creator-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+}
+
+.creator-header p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 13px;
 }
 
 .post-creator textarea {
     width: 100%;
-    min-height: 90px;
+    min-height: 75px;
     resize: vertical;
-    background: #F4E9D6;
-    border: 1px solid #E4DDCE;
+
+    background: #F8F6F0;
+    border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 14px;
-    color: #000000;
-    font-size: 13px;
-    font-weight: 400;
+
+    padding: 13px;
+    color: var(--text);
+    font-size: 12px;
     line-height: 1.6;
     outline: none;
-}
-
-.post-creator textarea::placeholder {
-    color: #77736A;
+    transition: border-color 0.2s ease;
 }
 
 .post-creator textarea:focus {
-    border-color: #7D9D82;
+    border-color: var(--green);
 }
 
-/* CREATOR BUTTONS */
+.post-creator textarea::placeholder {
+    color: #969B92;
+}
+
+/* CREATOR ACTIONS */
 
 .creator-actions {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-top: 15px;
+    margin-top: 12px;
 }
 
 .upload-button {
     display: inline-block;
-    background: #F4E9D6;
-    color: #000000;
+    background: #F0EEE5;
+    color: var(--text);
     border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 12px;
+    padding: 9px 14px;
+    font-size: 11px;
     font-weight: 500;
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
 .upload-button:hover {
-    background: #E9DDC9;
+    background: #E8E4D8;
 }
 
 .creator-actions button {
-    background: #7D9D82;
-    color: #FFFFFF;
+    background: var(--green);
+    color: white;
     border: none;
     border-radius: 8px;
-    padding: 10px 21px;
-    font-size: 13px;
+    padding: 9px 18px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
 .creator-actions button:hover {
-    background: #65866B;
+    background: var(--green-dark);
 }
 
-/* ==============================
-   IMAGE PREVIEW
-============================== */
+/* IMAGE PREVIEW */
 
 #imagePreview {
-    margin-top: 15px;
+    margin-top: 12px;
 }
 
 #imagePreview img {
-    max-width: 180px;
-    max-height: 180px;
+    max-width: 170px;
+    max-height: 170px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 9px;
 }
 
-/* ==============================
+/* ==========================================
    FEED HEADER
-============================== */
+========================================== */
 
 .feed-header {
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
 .feed-header h2 {
-    font-size: 21px;
+    font-size: 19px;
     font-weight: 700;
-    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+    margin-bottom: 3px;
 }
 
 .feed-header p {
-    font-size: 12px;
-    font-weight: 400;
+    font-size: 11px;
+    color: #777D74;
 }
 
-/* ==============================
-   MASONRY GRID
-============================== */
+/* ==========================================
+   MASONRY FEED
+========================================== */
 
 .masonry-grid {
     column-count: 3;
-    column-gap: 16px;
+    column-gap: 14px;
 }
 
 .post-card {
     display: inline-block;
     width: 100%;
-    margin-bottom: 16px;
-    background: #FEFDF9;
-    color: #000000;
-    border-radius: 12px;
+    margin-bottom: 14px;
+
+    background: var(--card);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #E8E2D6;
+
     break-inside: avoid;
     vertical-align: top;
-    transition: transform 0.2s ease;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 .post-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(46, 58, 52, 0.08);
 }
+
+/* POST IMAGES */
 
 .post-card > img,
 .image-post img,
@@ -279,263 +309,10 @@ button {
     object-fit: cover;
 }
 
-/* POST INFORMATION */
+/* ==========================================
+   POST CONTENT
+========================================== */
 
-.post-info,
-.text-post,
-.announcement-post {
-    padding: 16px;
-}
-
-.post-caption,
-.text-post-content p,
-.announcement-post p {
-    color: #000000;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.7;
-}
-
-.text-post,
-.announcement-post {
-    background: #FEFDF9;
-}
-
-.text-post-content {
-    margin-bottom: 10px;
-}
-
-.announcement-post h3 {
-    color: #000000;
-    font-size: 16px;
-    font-weight: 600;
-    margin: 10px 0;
-}
-
-/* POST LABELS */
-
-.post-tag {
-    display: inline-block;
-    background: #E4EBDD;
-    color: #000000;
-    border-radius: 20px;
-    padding: 5px 9px;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-/* ==============================
-   POST AUTHOR
-============================== */
-
-.post-author {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 14px;
-}
-
-.post-author img {
-    width: 29px;
-    height: 29px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.post-author a {
-    color: #000000;
-    font-size: 11px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.post-author a:hover {
-    color: #7D9D82;
-}
-
-/* ==============================
-   RESPONSIVE DESIGN
-============================== */
-
-@media (max-width: 850px) {
-    .masonry-grid {
-        column-count: 2;
-    }
-}
-
-@media (max-width: 650px) {
-    .navbar {
-        padding: 15px 5%;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .navbar nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    .dashboard {
-        width: calc(100% - 16px);
-        padding: 18px;
-        margin: 8px auto;
-    }
-
-    .welcome h1 {
-        font-size: 22px;
-    }
-
-    .masonry-grid {
-        column-count: 2;
-        column-gap: 10px;
-    }
-
-    .post-card {
-        margin-bottom: 10px;
-    }
-
-    .post-creator {
-        padding: 16px;
-    }
-}
-
-@media (max-width: 360px) {
-    .masonry-grid {
-        column-count: 1;
-    }
-}
-
-
-/* =================================
-   BAYOU — SLEEK DASHBOARD REFINEMENT
-================================= */
-
-/* NAVBAR */
-.navbar {
-    padding: 12px 4%;
-    margin: 8px;
-    gap: 16px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-}
-
-.logo {
-    font-size: 22px;
-    letter-spacing: -0.8px;
-}
-
-.navbar nav {
-    gap: 23px;
-}
-
-.navbar nav a {
-    font-size: 12px;
-}
-
-.logout-button {
-    padding: 8px 15px;
-    font-size: 11px;
-}
-
-/* MAIN CONTAINER */
-.dashboard {
-    max-width: 1120px;
-    margin: 22px auto;
-    padding: 28px;
-    border-radius: 14px;
-}
-
-/* WELCOME */
-.welcome {
-    padding: 8px 5px 20px;
-}
-
-.welcome h1 {
-    font-size: 23px;
-    letter-spacing: -0.7px;
-    margin-bottom: 5px;
-}
-
-.welcome p {
-    font-size: 12px;
-    line-height: 1.6;
-    color: #555B54;
-}
-
-/* POST CREATOR */
-.post-creator {
-    padding: 20px;
-    margin-bottom: 27px;
-    border-radius: 12px;
-    border: 1px solid #EAE5DA;
-    box-shadow: 0 2px 8px rgba(46, 58, 52, 0.035);
-}
-
-.creator-header h2 {
-    font-size: 16px;
-    letter-spacing: -0.3px;
-}
-
-.creator-header p {
-    font-size: 11px;
-    margin-bottom: 13px;
-}
-
-.post-creator textarea {
-    min-height: 76px;
-    padding: 12px;
-    font-size: 12px;
-    border-radius: 8px;
-}
-
-.creator-actions {
-    margin-top: 12px;
-}
-
-.upload-button,
-.creator-actions button {
-    padding: 9px 15px;
-    font-size: 11px;
-    border-radius: 7px;
-}
-
-/* FEED HEADER */
-.feed-header {
-    margin-bottom: 15px;
-}
-
-.feed-header h2 {
-    font-size: 19px;
-    letter-spacing: -0.5px;
-}
-
-.feed-header p {
-    font-size: 11px;
-    color: #666D65;
-}
-
-/* MASONRY FEED */
-.masonry-grid {
-    column-gap: 13px;
-}
-
-.post-card {
-    margin-bottom: 13px;
-    border-radius: 10px;
-    border: 1px solid #E8E2D6;
-    box-shadow: 0 2px 7px rgba(46, 58, 52, 0.035);
-    transition: box-shadow 0.2s ease,
-                transform 0.2s ease;
-}
-
-.post-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 13px rgba(46, 58, 52, 0.08);
-}
-
-/* POST TEXT */
 .post-info,
 .text-post,
 .announcement-post {
@@ -545,72 +322,116 @@ button {
 .post-caption,
 .text-post-content p,
 .announcement-post p {
+    color: var(--text);
     font-size: 12px;
-    line-height: 1.6;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.text-post,
+.announcement-post {
+    background: var(--card);
 }
 
 .text-post-content {
-    margin-bottom: 8px;
+    margin-bottom: 9px;
 }
 
 .announcement-post h3 {
-    font-size: 14px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
     margin: 8px 0;
 }
 
-/* POST TAGS */
+/* POST LABELS */
+
 .post-tag {
+    display: inline-block;
+    background: #E4EBDD;
+    color: #465A49;
+    border-radius: 20px;
     padding: 4px 8px;
     font-size: 9px;
-    letter-spacing: 0.2px;
+    font-weight: 600;
 }
 
-/* POST AUTHOR */
+/* ==========================================
+   POST AUTHOR
+========================================== */
+
 .post-author {
-    margin-top: 12px;
+    display: flex;
+    align-items: center;
     gap: 8px;
+    margin-top: 12px;
 }
 
 .post-author img {
     width: 27px;
     height: 27px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .post-author a {
+    color: var(--text);
     font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
 }
 
-/* IMAGE PREVIEW */
-#imagePreview {
-    margin-top: 12px;
+.post-author a:hover {
+    color: var(--green-dark);
 }
 
-/* RESPONSIVE */
-@media (max-width: 850px) {
-    .dashboard {
-        width: 95%;
-        padding: 22px;
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 950px) {
+    .masonry-grid {
+        column-count: 2;
     }
 
-    .masonry-grid {
-        column-gap: 11px;
+    .dashboard {
+        width: 95%;
     }
 }
 
 @media (max-width: 650px) {
+
     .navbar {
-        padding: 12px 4%;
+        width: calc(100% - 16px);
+        padding: 12px 15px;
+        flex-wrap: wrap;
         gap: 12px;
     }
 
+    .logo {
+        font-size: 21px;
+    }
+
     .navbar nav {
-        gap: 12px;
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
     }
 
     .dashboard {
         width: calc(100% - 16px);
-        padding: 18px;
         margin: 8px auto;
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .welcome {
+        padding: 7px 3px 17px;
     }
 
     .welcome h1 {
@@ -618,8 +439,8 @@ button {
     }
 
     .post-creator {
-        padding: 16px;
-        margin-bottom: 20px;
+        padding: 15px;
+        margin-bottom: 21px;
     }
 
     .masonry-grid {
@@ -636,11 +457,19 @@ button {
     .announcement-post {
         padding: 12px;
     }
+
+    .feed-header h2 {
+        font-size: 18px;
+    }
 }
 
 @media (max-width: 360px) {
     .masonry-grid {
         column-count: 1;
+    }
+
+    .dashboard {
+        padding: 13px;
     }
 }
 
