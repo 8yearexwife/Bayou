@@ -12,7 +12,8 @@
 
 <body>
 
-   <header class="navbar">
+   
+<header class="navbar">
     <a href="dashboard.html" class="logo">bayou 🐊</a>
 
     <nav class="nav-links">
@@ -22,10 +23,21 @@
         <a href="profile.html">Profile</a>
     </nav>
 
-    <button id="logoutButton" class="logout-button">
-        Log out
-    </button>
+    <div class="navbar-actions">
+        <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch theme"
+        >🌙</button>
+
+        <button id="logoutButton" class="logout-button">
+            Log out
+        </button>
+    </div>
 </header>
+
 
     <main>
 
@@ -83,6 +95,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="dashboard.js"></script>
+<script src="logout.js"></script>
+<script src="theme.js"></script>
 </body>
 </html>
 
