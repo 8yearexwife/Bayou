@@ -1,0 +1,322 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+:root {
+    --green: #789B7D;
+    --cream: #F3E9D5;
+    --dark: #343B36;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+    background: var(--white);
+    padding: 18px 7%;
+    border-bottom: 1px solid #e5dfd2;
+}
+
+.logo {
+    color: var(--green);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* MAIN PROFILE */
+
+.profile-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 45px auto 100px;
+}
+
+/* PROFILE HEADER */
+
+.profile-header {
+    background: var(--white);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(52, 59, 54, 0.06);
+}
+
+/* PROFILE BANNER */
+
+.profile-banner {
+    width: 100%;
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #789B7D,
+            #A9BCA0,
+            #D8DCC5
+        );
+}
+
+.profile-banner-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* PROFILE PICTURE INSIDE BANNER */
+
+.profile-picture {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    transform: translateY(-50%);
+
+    width: 110px;
+    height: 110px;
+    min-width: 110px;
+
+    border-radius: 50%;
+    background: var(--green);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 38px;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.profile-picture img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* BANNER EDIT BUTTON */
+
+.banner-edit-button {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    z-index: 3;
+
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--dark);
+
+    border: none;
+    border-radius: 20px;
+    padding: 9px 15px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.banner-edit-button:hover {
+    background: var(--white);
+}
+
+/* PROFILE INFORMATION */
+
+.profile-info {
+    padding: 25px 30px 30px;
+    min-width: 0;
+}
+
+.profile-info h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p {
+    margin-bottom: 8px;
+    color: #737a73;
+}
+
+.friend-count {
+    font-size: 14px;
+}
+
+/* PROFILE ACTION BUTTONS */
+
+.profile-action-button {
+    background: var(--green);
+    color: var(--white);
+
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-action-button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* PORTFOLIO */
+
+.portfolio-section {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 28px;
+    margin-top: 25px;
+    min-height: 200px;
+    overflow: hidden;
+}
+
+.portfolio-section h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.portfolio-section p {
+    color: #858b84;
+}
+
+.portfolio-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* PORTFOLIO IMAGE SIZING */
+
+.portfolio-section img {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    max-height: 350px;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 12px;
+}
+
+/* PORTFOLIO POST CARDS */
+
+.portfolio-post {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--cream);
+    margin-bottom: 18px;
+}
+
+.portfolio-post img {
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.portfolio-post p {
+    padding: 12px 14px;
+    overflow-wrap: anywhere;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    background: var(--white);
+    border-top: 1px solid #e5dfd2;
+
+    display: flex;
+    justify-content: space-around;
+    padding: 16px 8px;
+
+    z-index: 100;
+}
+
+.bottom-nav a {
+    color: #858b84;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.bottom-nav a.active {
+    color: var(--green);
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+
+    .profile-container {
+        margin-top: 25px;
+        width: 92%;
+    }
+
+    .profile-banner {
+        height: 175px;
+    }
+
+    .profile-picture {
+        width: 88px;
+        height: 88px;
+        min-width: 88px;
+        left: 20px;
+    }
+
+    .banner-edit-button {
+        right: 12px;
+        bottom: 12px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .profile-info {
+        padding: 20px;
+    }
+
+    .profile-info h1 {
+        font-size: 22px;
+    }
+
+    .portfolio-section {
+        padding: 18px;
+    }
+
+    .portfolio-section img,
+    .portfolio-post img {
+        max-height: 280px;
+    }
+}
+
+

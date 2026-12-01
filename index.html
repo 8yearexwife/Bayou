@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bayou | Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <!-- Brand -->
+        <header class="brand">
+            <h1 class="logo">bayou 🐊</h1>
+
+            <p class="tagline">
+                Meet artists, make friends.
+            </p>
+        </header>
+
+        <!-- Login -->
+        <section class="login-card">
+
+            <h2>Welcome back!</h2>
+
+            <p class="subtitle">
+                Find your creative people.
+            </p>
+
+            <div id="message" class="message"></div>
+
+            <form id="loginForm">
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <!-- Forgot password -->
+                <div class="auth-links">
+                    <a href="#" id="forgotPassword">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Login button -->
+                <button
+                    type="submit"
+                    class="auth-button">
+                    Log in
+                </button>
+
+            </form>
+
+            <div class="divider">
+                <p>OR</p>
+            </div>
+
+            <!-- Google login -->
+            <button
+                type="button"
+                class="google-button"
+                id="googleLogin">
+                G Continue with Google
+            </button>
+
+            <!-- Signup -->
+            <p class="signup-link">
+                Don't have an account?
+                <a href="signup.html">Create an account</a>
+            </p>
+
+        </section>
+
+        <footer>
+            Find your people. Make yourself at home.
+        </footer>
+
+    </main>
+
+    <!-- Supabase connection -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

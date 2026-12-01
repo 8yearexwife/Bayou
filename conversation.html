@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayou | Conversation</title>
+    <link rel="stylesheet" href="conversation.css">
+</head>
+
+<body>
+
+    <div class="chatroom">
+
+        <!-- LEFT SIDEBAR: CONVERSATIONS -->
+        <aside class="conversation-sidebar" id="conversationSidebar">
+
+            <div class="sidebar-header">
+                <a href="chat.html" class="logo">bayou.</a>
+
+                <button
+                    class="sidebar-toggle"
+                    id="toggleConversationSidebar"
+                    aria-label="Collapse conversations"
+                    title="Collapse conversations"
+                >
+                    ☰
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">YOUR CONVERSATIONS</p>
+                <div id="conversationList" class="conversation-list">
+                    <p class="sidebar-loading">Loading conversations...</p>
+                </div>
+            </div>
+
+            <a href="chat.html" class="back-link">← Back to inbox</a>
+
+        </aside>
+
+
+        <!-- CENTER: MAIN CHAT -->
+        <main class="chat-main">
+
+            <header class="chat-header">
+
+                <div class="chat-header-left">
+                    <button
+                        class="mobile-sidebar-button"
+                        id="toggleMobileConversations"
+                        aria-label="Open conversations"
+                    >
+                        ☰
+                    </button>
+
+                    <div class="conversation-heading">
+                        <h1 id="conversationTitle">Loading conversation...</h1>
+                        <p id="conversationSubtitle">Your creative people are here.</p>
+                    </div>
+                </div>
+
+                <button
+                    class="members-toggle"
+                    id="toggleMembersSidebar"
+                    aria-label="Toggle member list"
+                    title="Show or hide members"
+                >
+                    Members
+                </button>
+
+            </header>
+
+
+            <!-- MESSAGE HISTORY -->
+            <section
+                class="message-area"
+                id="messageList"
+                aria-live="polite"
+                aria-label="Conversation messages"
+            >
+                <div class="chatroom-welcome">
+                    <div class="welcome-gator">🐊</div>
+                    <h2>Welcome to the bayou.</h2>
+                    <p>This is where your conversation begins.</p>
+                </div>
+            </section>
+
+
+            <!-- MESSAGE COMPOSER -->
+            <footer class="message-composer">
+
+                <form id="messageForm">
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Write a message..."
+                        rows="1"
+                        maxlength="5000"
+                        required
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        id="sendMessageButton"
+                        aria-label="Send message"
+                    >
+                        Send
+                    </button>
+
+                </form>
+
+                <p class="composer-note">
+                    Keep it creative. Keep it kind.
+                </p>
+
+                <p id="conversationStatus" role="status"></p>
+
+            </footer>
+
+        </main>
+
+
+        <!-- RIGHT SIDEBAR: MEMBERS -->
+        <aside class="members-sidebar" id="membersSidebar">
+
+            <div class="members-header">
+                <h2>In this conversation</h2>
+
+                <button
+                    class="sidebar-toggle"
+                    id="closeMembersSidebar"
+                    aria-label="Close member list"
+                    title="Close member list"
+                >
+                    ×
+                </button>
+            </div>
+
+            <p class="member-count" id="memberCount">Members</p>
+
+            <div id="conversationMembers" class="members-list">
+                <p class="sidebar-loading">Loading members...</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="conversation.js"></script>
+
+</body>
+</html>

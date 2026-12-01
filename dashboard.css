@@ -1,0 +1,410 @@
+
+
+/* ==============================
+   BAYOU DASHBOARD
+   Poppins Typography
+   Forest Green / Cream Theme
+============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #2E3A34;
+    color: #000000;
+    min-height: 100vh;
+    font-size: 14px;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: 'Poppins', sans-serif;
+}
+
+button {
+    font-size: 13px;
+}
+
+/* ==============================
+   TOP NAVIGATION
+============================== */
+
+.navbar {
+    background: #F4E9D6;
+    margin: 8px;
+    padding: 17px 5%;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: #7D9D82;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navbar nav a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #7D9D82;
+}
+
+.logout-button {
+    background: transparent;
+    border: 1px solid #7D9D82;
+    border-radius: 25px;
+    padding: 9px 18px;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* ==============================
+   MAIN DASHBOARD
+============================== */
+
+.dashboard {
+    width: 94%;
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #F4E9D6;
+    border-radius: 16px;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    padding: 15px 5px 25px;
+}
+
+.welcome h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* ==============================
+   POST CREATOR
+============================== */
+
+.post-creator {
+    background: #FEFDF9;
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 35px;
+}
+
+.creator-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.creator-header p {
+    font-size: 12px;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+.post-creator textarea {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    background: #F4E9D6;
+    border: 1px solid #E4DDCE;
+    border-radius: 9px;
+    padding: 14px;
+    color: #000000;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    outline: none;
+}
+
+.post-creator textarea::placeholder {
+    color: #77736A;
+}
+
+.post-creator textarea:focus {
+    border-color: #7D9D82;
+}
+
+/* CREATOR BUTTONS */
+
+.creator-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.upload-button {
+    display: inline-block;
+    background: #F4E9D6;
+    color: #000000;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.upload-button:hover {
+    background: #E9DDC9;
+}
+
+.creator-actions button {
+    background: #7D9D82;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 21px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.creator-actions button:hover {
+    background: #65866B;
+}
+
+/* ==============================
+   IMAGE PREVIEW
+============================== */
+
+#imagePreview {
+    margin-top: 15px;
+}
+
+#imagePreview img {
+    max-width: 180px;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ==============================
+   FEED HEADER
+============================== */
+
+.feed-header {
+    margin-bottom: 18px;
+}
+
+.feed-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.feed-header p {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ==============================
+   MASONRY GRID
+============================== */
+
+.masonry-grid {
+    column-count: 3;
+    column-gap: 16px;
+}
+
+.post-card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 16px;
+    background: #FEFDF9;
+    color: #000000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #E8E2D6;
+    break-inside: avoid;
+    vertical-align: top;
+    transition: transform 0.2s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+}
+
+.post-card > img,
+.image-post img,
+.gif-post img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* POST INFORMATION */
+
+.post-info,
+.text-post,
+.announcement-post {
+    padding: 16px;
+}
+
+.post-caption,
+.text-post-content p,
+.announcement-post p {
+    color: #000000;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.text-post,
+.announcement-post {
+    background: #FEFDF9;
+}
+
+.text-post-content {
+    margin-bottom: 10px;
+}
+
+.announcement-post h3 {
+    color: #000000;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+/* POST LABELS */
+
+.post-tag {
+    display: inline-block;
+    background: #E4EBDD;
+    color: #000000;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ==============================
+   POST AUTHOR
+============================== */
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.post-author img {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-author a {
+    color: #000000;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.post-author a:hover {
+    color: #7D9D82;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 850px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .dashboard {
+        width: calc(100% - 16px);
+        padding: 18px;
+        margin: 8px auto;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .masonry-grid {
+        column-count: 2;
+        column-gap: 10px;
+    }
+
+    .post-card {
+        margin-bottom: 10px;
+    }
+
+    .post-creator {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+}
+
+

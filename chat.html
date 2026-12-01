@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayou | Dashboard</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="chat.html" class="logo">bayou 🐊</a>
+    
+    <nav class="topnav">
+        <a href="dashboard.html" class="active">Home</a>
+      
+    </nav>
+
+        <button id="logoutButton">Log out</button>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+            <p>YOUR BAYOU</p>
+            <h1 id="welcomeMessage">Welcome!</h1>
+            <p id="usernameDisplay">Loading your profile...</p>
+        </section>
+
+        <section class="inbox">
+
+            <div class="section-heading">
+                <h2>Messages</h2>
+
+                <button id="startConversationButton">
+                    + Start Conversation
+                </button>
+            </div>
+
+            <div id="inboxContent" class="empty-inbox">
+                <div class="empty-icon">🐊</div>
+                <h3>Your inbox is quiet.</h3>
+                <p>
+                    When you connect with other artists
+                    and start conversations, they'll appear here.
+                </p>
+            </div>
+
+        </section>
+
+        <p id="statusMessage" role="status"></p>
+
+    </main>
+
+    <!-- Friend Selection Popup -->
+    <div id="friendSelector" class="modal-overlay" hidden>
+
+        <div class="friend-selector-box">
+
+            <div class="selector-header">
+                <div>
+                    <p>LET'S TALK</p>
+                    <h2>Start a conversation</h2>
+                </div>
+
+                <button id="closeFriendSelector" aria-label="Close">
+                    &times;
+                </button>
+            </div>
+
+            <p class="selector-description">
+                Choose one friend or select several to start a group chat.
+            </p>
+
+            <div id="conversationFriendList" class="conversation-friend-list">
+                <p>Loading your friends...</p>
+            </div>
+
+            <p id="selectorMessage" role="status"></p>
+
+            <div class="selector-actions">
+                <button id="cancelConversationButton" type="button">
+                    Cancel
+                </button>
+
+                <button id="confirmConversationButton" type="button">
+                    Okay
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="chat.html" class="active">Chats</a>
+        <a href="friends.html">Friends</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="chat.js"></script>
+
+</body>
+</html>

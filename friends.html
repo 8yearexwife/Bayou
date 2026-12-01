@@ -1,0 +1,137 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mutuals | Bayou</title>
+
+    <link rel="stylesheet" href="friends.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="chat.html" class="logo">bayou 🐊</a>
+
+    <nav class="topnav">
+        <a href="dashboard.html" class="active">Home</a>
+        
+    </nav>
+
+        <button id="logoutButton">Log out</button>
+    </header>
+
+    <main class="friends-container">
+
+        <section class="page-heading">
+            <h1>Mutuals</h1>
+        </section>
+
+        <!-- FRIENDS LIST -->
+
+        <section class="friends-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Mutuals</h2>
+                    <p>Your companions, all in one place.</p>
+                </div>
+
+                <span class="count-badge" id="friendCount">0</span>
+            </div>
+
+            <div id="friendsList" class="friends-list">
+                <div class="empty-state">
+                    <span class="empty-icon">🐊</span>
+                    <p>Once you make some connections, they'll show up here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- INCOMING REQUESTS -->
+
+        <section class="requests-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Friend Requests</h2>
+                    <p>People hoping to connect with you.</p>
+                </div>
+
+                <span class="count-badge" id="requestCount">0</span>
+            </div>
+
+            <div id="incomingRequests" class="requests-list">
+                <div class="empty-state">
+                    <span class="empty-icon">💌</span>
+                    <p>Your incoming requests will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SEARCH FOR USERS -->
+
+        <section class="search-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Find Artists</h2>
+                    <p>Discover your next creative connection.</p>
+                </div>
+            </div>
+
+            <form id="userSearchForm" class="search-form">
+
+                <div class="search-input-wrapper">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="userSearch"
+                        placeholder="Search by username..."
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="searchButton">
+                    Search
+                </button>
+
+            </form>
+
+            <div id="searchMessage" class="search-message"></div>
+
+            <div id="searchResults" class="search-results">
+
+                <div class="search-empty">
+                    <span class="search-empty-icon">✿</span>
+                    <p>Search for other artists to connect with them.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-nav">
+        <a href="chat.html">Chats</a>
+        <a href="friends.html" class="active">Friends</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="friends.js"></script>
+
+</body>
+</html>
+

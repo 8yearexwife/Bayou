@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Bayou</title>
+
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+
+    <main class="signup-container">
+
+        <div class="signup-card">
+
+            <a href="index.html" class="logo">bayou🐊</a>
+
+            <p class="tagline">Meet artists, make friends.</p>
+
+            <h1>Create your account</h1>
+            <p class="subtitle">Let's get you settled in.</p>
+
+            <form id="signupForm">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Choose a username"
+                        required
+                        minlength="3"
+                        maxlength="24"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        required
+                        minlength="8"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="birthdate">Date of birth</label>
+                    <input
+                        type="date"
+                        id="birthdate"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="signup-button">
+                    Create account
+                </button>
+
+                <p id="message" class="message"></p>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="index.html">Log in</a>
+            </p>
+
+        </div>
+
+    </main>
+
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>
+

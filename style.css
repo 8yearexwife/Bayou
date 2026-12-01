@@ -1,0 +1,211 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #789B7D;
+  --cream: #F3E9D5;
+  --dark: #343B36;
+  --white: #FFFDF8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Login container */
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  padding: 38px 32px;
+  border-radius: 26px;
+  box-shadow: 0 12px 35px rgba(52, 59, 54, 0.08);
+}
+
+/* Logo */
+
+.logo {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--green);
+  font-size: 43px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.tagline {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 30px;
+  color: var(--dark);
+}
+
+/* Heading */
+
+.auth-container h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.subtitle {
+  font-size: 14px;
+  margin-bottom: 25px;
+  opacity: 0.75;
+}
+
+/* Form */
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1.5px solid #DEDCCF;
+  border-radius: 13px;
+  background: var(--white);
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(120, 155, 125, 0.15);
+}
+
+/* Buttons */
+
+.auth-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--green);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.auth-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.google-button {
+  width: 100%;
+  margin-top: 13px;
+  padding: 13px;
+  border: 1.5px solid #DEDCCF;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.google-button:hover {
+  background: var(--cream);
+}
+
+/* Links */
+
+.auth-links {
+  display: flex;
+  justify-content: flex-end;
+  margin: 5px 0 20px;
+}
+
+.auth-links a,
+.signup-link a {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.auth-links a:hover,
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 23px;
+  font-size: 13px;
+}
+
+/* Messages */
+
+.message {
+  display: none;
+  margin: 0 0 15px;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.message.error {
+  display: block;
+  background: #F8E5DF;
+  color: #8A4035;
+}
+
+.message.success {
+  display: block;
+  background: #E5EFE4;
+  color: #3E6847;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+
+  .auth-container {
+    padding: 30px 22px;
+    border-radius: 22px;
+  }
+
+  .logo {
+    font-size: 38px;
+  }
+}

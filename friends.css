@@ -1,0 +1,421 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+:root {
+    --green: #789B7D;
+    --green-dark: #66866B;
+    --cream: #F3E9D5;
+    --dark: #343B36;
+    --white: #FFFFFF;
+    --muted: #858B84;
+    --border: #E9E4D9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 90px;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+    background: var(--white);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--green);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.topnav a {
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.topnav a.active,
+.topnav a:hover {
+    color: var(--green);
+}
+
+#logoutButton {
+    border: 1px solid var(--green);
+    background: transparent;
+    color: var(--dark);
+    padding: 9px 16px;
+    border-radius: 20px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#logoutButton:hover {
+    background: var(--green);
+    color: var(--white);
+}
+
+.page-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MAIN CONTAINER */
+
+.friends-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.page-heading h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.page-heading > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.friends-section,
+.search-section {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 27px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 20px rgba(52, 59, 54, 0.05);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.count-badge {
+    background: var(--cream);
+    color: var(--green-dark);
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* EMPTY FRIEND LIST */
+
+.empty-state {
+    background: #FAF9F5;
+    border: 1px dashed #D9DFD5;
+    border-radius: 17px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 34px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 300px;
+    margin: auto;
+}
+
+/* SEARCH FORM */
+
+.search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FAF9F5;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0 14px;
+}
+
+.search-input-wrapper span {
+    color: var(--green);
+    font-size: 25px;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 14px 0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.search-input-wrapper input::placeholder {
+    color: #A5AAA3;
+}
+
+.search-form button {
+    border: none;
+    border-radius: 12px;
+    padding: 0 22px;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-form button:hover {
+    background: var(--green-dark);
+}
+
+/* SEARCH RESULTS */
+
+.search-message {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+}
+
+.search-results {
+    margin-top: 18px;
+}
+
+.search-empty {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+}
+
+.search-empty span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.search-empty p {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.search-empty small {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 17px 10px;
+    z-index: 10;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+
+.bottom-nav a.active,
+.bottom-nav a:hover {
+    color: var(--green);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .friends-container {
+        margin-top: 28px;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .friends-section,
+    .search-section {
+        padding: 21px;
+        border-radius: 18px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form button {
+        padding: 13px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+}
+/* FRIENDS PAGE BUTTONS */
+
+.send-friend-button,
+.request-actions button,
+.search-form button {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Add Friend + Search */
+.send-friend-button,
+.search-form button,
+.request-actions button:first-child {
+    background: #789B7D;
+    color: #fff;
+}
+
+.send-friend-button:hover,
+.search-form button:hover,
+.request-actions button:first-child:hover {
+    background: #617F66;
+    transform: translateY(-2px);
+}
+
+/* Decline */
+.request-actions button:last-child {
+    background: #F3E9D5;
+    color: #343B36;
+}
+
+.request-actions button:last-child:hover {
+    background: #e8dac0;
+}
+
+/* Disabled buttons */
+.send-friend-button:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+}
+
+/* Button spacing */
+.request-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.friend-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.friend-actions button {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.unfriend-button {
+    background: #F3E9D5;
+    color: #343B36;
+}
+
+.block-button {
+    background: #343B36;
+    color: #fff;
+}
+
+.report-button {
+    background: #f4e2df;
+    color: #9b4238;
+}

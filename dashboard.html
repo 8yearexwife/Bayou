@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>bayou 🐊</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+   <header class="navbar">
+    <a href="dashboard.html" class="logo">bayou 🐊</a>
+
+    <nav class="nav-links">
+        <a href="dashboard.html" class="active">Home</a>
+        <a href="friends.html">Friends</a>
+        <a href="chat.html">Chats</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+    <button id="logoutButton" class="logout-button">
+        Log out
+    </button>
+</header>
+
+    <main>
+
+        <section class="post-creator">
+
+            <div class="creator-header">
+                <h2>Share something</h2>
+                <p>What's happening in your creative world?</p>
+            </div>
+
+            <textarea
+                id="postContent"
+                placeholder="Write something..."
+            ></textarea>
+
+            <div class="creator-actions">
+
+                <label for="postImage" class="upload-button">
+                    + Add image or GIF
+                </label>
+
+                <input
+                    type="file"
+                    id="postImage"
+                    accept="image/*"
+                    hidden
+                >
+
+                <button id="createPost">
+                    Post
+                </button>
+
+            </div>
+
+            <div id="imagePreview"></div>
+
+        </section>
+
+
+        <section class="feed">
+
+            <h2>Explore</h2>
+
+            <div id="masonryGrid" class="masonry-grid">
+
+                <!-- Posts will load here -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
+

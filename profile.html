@@ -1,0 +1,158 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | bayou</title>
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+        <a href="chat.html" class="logo">bayou 🐊</a>
+    </header>
+
+    <main class="profile-container">
+
+        <!-- PROFILE HEADER -->
+        <section class="profile-header">
+
+            <!-- PROFILE BANNER -->
+            <div class="profile-banner" id="profileBanner">
+
+                <img
+                    id="profileBannerImage"
+                    class="profile-banner-image"
+                    alt="Profile banner"
+                    hidden
+                >
+
+                <!-- PROFILE PICTURE INSIDE BANNER -->
+                <div class="profile-picture" id="profilePicture">
+                    <span>🐊</span>
+                </div>
+
+                <!-- CHANGE BANNER -->
+                <button
+                    type="button"
+                    id="editBannerButton"
+                    class="banner-edit-button"
+                >
+                    Change Banner
+                </button>
+
+                <input
+                    type="file"
+                    id="bannerImageInput"
+                    accept="image/*"
+                    hidden
+                >
+
+            </div>
+
+            <!-- PROFILE INFORMATION -->
+            <div class="profile-info">
+
+                <h1 id="profileUsername">Loading...</h1>
+
+                <p id="profileBio">Loading your bio...</p>
+
+                <p class="friend-count">
+                    <strong id="friendCount">0</strong> friends
+                </p>
+
+                <!-- PROFILE PICTURE EDITING -->
+                <button
+                    type="button"
+                    id="editProfilePictureButton"
+                    class="profile-action-button"
+                >
+                    Edit Profile Picture
+                </button>
+
+                <input
+                    type="file"
+                    id="profilePictureInput"
+                    accept="image/*"
+                    hidden
+                >
+
+                <p id="profilePictureMessage"></p>
+                <p id="bannerMessage"></p>
+
+            </div>
+
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section class="portfolio-section">
+
+            <div class="portfolio-heading">
+                <h2>My Portfolio</h2>
+
+                <button id="addPostButton" type="button">
+                    + New Post
+                </button>
+            </div>
+
+            <form id="portfolioForm" class="portfolio-form" hidden>
+
+                <label for="portfolioImage">
+                    Choose an image
+                </label>
+
+                <input
+                    type="file"
+                    id="portfolioImage"
+                    accept="image/*"
+                    required
+                >
+
+                <label for="portfolioCaption">
+                    Caption
+                </label>
+
+                <textarea
+                    id="portfolioCaption"
+                    placeholder="Tell us about your artwork..."
+                    rows="3"
+                ></textarea>
+
+                <button type="submit" id="publishPostButton">
+                    Publish Post
+                </button>
+
+                <p id="portfolioMessage"></p>
+
+            </form>
+
+            <div id="portfolioGallery" class="portfolio-gallery">
+                <p>Your artwork will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <a href="chat.html">Chats</a>
+        <a href="friends.html">Friends</a>
+        <a href="profile.html" class="active">Profile</a>
+    </nav>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="profile.js"></script>
+
+</body>
+</html>
+
