@@ -23,7 +23,10 @@ body {
 
 /* TOP NAVIGATION */
 
-.topbar {
+    .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background: var(--white);
     padding: 18px 7%;
     border-bottom: 1px solid #e5dfd2;
