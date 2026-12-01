@@ -474,4 +474,116 @@ select {
 }
 
 
+/* ==========================================
+   BAYOU THEME TOGGLE
+========================================== */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #D9DCCF;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: #E9EBDD;
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+:root[data-theme="dark"] {
+    --cream: #303633;
+    --card: #3B443F;
+    --text: #F4E9D6;
+    --muted: #B7C0B8;
+    --border: #4B5650;
+    --green: #A5C4A5;
+    --green-dark: #8EAD91;
+}
+
+:root[data-theme="dark"] body {
+    background: #303633;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .navbar,
+:root[data-theme="dark"] .dashboard {
+    background: #3B443F;
+}
+
+:root[data-theme="dark"] .navbar nav a,
+:root[data-theme="dark"] .logout-button {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .post-creator,
+:root[data-theme="dark"] .post-card,
+:root[data-theme="dark"] .text-post,
+:root[data-theme="dark"] .announcement-post {
+    background: #3B443F;
+    color: #F4E9D6;
+    border-color: #4B5650;
+}
+
+:root[data-theme="dark"] .post-creator textarea {
+    background: #303633;
+    color: #F4E9D6;
+    border-color: #4B5650;
+}
+
+:root[data-theme="dark"] .post-creator textarea::placeholder,
+:root[data-theme="dark"] .welcome p,
+:root[data-theme="dark"] .feed-header p {
+    color: #B7C0B8;
+}
+
+:root[data-theme="dark"] .post-caption,
+:root[data-theme="dark"] .text-post-content p,
+:root[data-theme="dark"] .announcement-post p,
+:root[data-theme="dark"] .announcement-post h3,
+:root[data-theme="dark"] .post-author a,
+:root[data-theme="dark"] .welcome h1,
+:root[data-theme="dark"] .feed-header h2,
+:root[data-theme="dark"] .creator-header h2 {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .upload-button {
+    background: #4B5650;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .upload-button:hover {
+    background: #58665D;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+    border-color: #64736A;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+    background: #4B5650;
+}
+
+:root[data-theme="dark"] .post-tag {
+    background: #46584B;
+    color: #E5F0E3;
+}
+
+
 
