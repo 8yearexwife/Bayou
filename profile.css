@@ -322,4 +322,84 @@ button:disabled {
     }
 }
 
+/* =========================
+   BAYOU PROFILE DARK MODE
+========================= */
 
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #D9DFD5;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.theme-toggle:hover {
+    background: #E9EBDD;
+}
+
+:root[data-theme="dark"] {
+    --green: #A5C4A5;
+    --cream: #303633;
+    --dark: #F4E9D6;
+    --white: #3B443F;
+}
+
+:root[data-theme="dark"] body {
+    background: #303633;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .bottom-nav {
+    background: #3B443F;
+    border-color: #4B5650;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+    border-color: #64736A;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+    background: #4B5650;
+}
+
+:root[data-theme="dark"] .profile-header,
+:root[data-theme="dark"] .portfolio-section {
+    background: #3B443F;
+}
+
+:root[data-theme="dark"] .profile-info h1,
+:root[data-theme="dark"] .portfolio-section h2 {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .profile-info p,
+:root[data-theme="dark"] .portfolio-section p {
+    color: #B7C0B8;
+}
+
+:root[data-theme="dark"] .portfolio-post {
+    background: #303633;
+}
+
+:root[data-theme="dark"] .bottom-nav a {
+    color: #D0D8D0;
+}
+
+:root[data-theme="dark"] .bottom-nav a.active {
+    color: #A5C4A5;
+}
