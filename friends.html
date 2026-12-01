@@ -13,16 +13,27 @@
 
 <body>
 
-    <header class="topbar">
-        <a href="chat.html" class="logo">bayou 🐊</a>
+  
+<header class="topbar">
+    <a href="chat.html" class="logo">bayou 🐊</a>
 
     <nav class="topnav">
         <a href="dashboard.html" class="active">Home</a>
-        
     </nav>
 
+    <div class="navbar-actions">
+        <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch theme"
+        >🌙</button>
+
         <button id="logoutButton">Log out</button>
-    </header>
+    </div>
+</header>
+
 
     <main class="friends-container">
 
@@ -131,6 +142,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
     <script src="friends.js"></script>
+    <script src="logout.js"></script>
+    <script src="theme.js"></script>
 
 </body>
 </html>

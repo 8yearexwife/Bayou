@@ -419,3 +419,163 @@ body {
     background: #f4e2df;
     color: #9b4238;
 }
+.profile-username-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profile-username-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   BAYOU THEME TOGGLE
+========================================== */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--cream);
+}
+
+/* ==========================================
+   DARK MODE COLORS
+========================================== */
+
+:root[data-theme="dark"] {
+    --green: #A5C4A5;
+    --green-dark: #8EAD91;
+    --cream: #303633;
+    --dark: #F4E9D6;
+    --white: #3B443F;
+    --muted: #B7C0B8;
+    --border: #4B5650;
+}
+
+/* PAGE */
+
+:root[data-theme="dark"] body {
+    background: #303633;
+    color: #F4E9D6;
+}
+
+/* TOP AND BOTTOM NAVIGATION */
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .bottom-nav {
+    background: #3B443F;
+    border-color: #4B5650;
+}
+
+:root[data-theme="dark"] .topnav a,
+:root[data-theme="dark"] #logoutButton,
+:root[data-theme="dark"] .bottom-nav a {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+    border-color: #64736A;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+    background: #4B5650;
+}
+
+/* MAIN SECTIONS */
+
+:root[data-theme="dark"] .friends-section,
+:root[data-theme="dark"] .search-section {
+    background: #3B443F;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* HEADINGS AND TEXT */
+
+:root[data-theme="dark"] .page-heading h1,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .empty-state h3,
+:root[data-theme="dark"] .search-empty p {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .section-heading p,
+:root[data-theme="dark"] .empty-state p,
+:root[data-theme="dark"] .search-message {
+    color: #B7C0B8;
+}
+
+/* COUNT BADGES */
+
+:root[data-theme="dark"] .count-badge {
+    background: #46584B;
+    color: #DCEBDD;
+}
+
+/* EMPTY STATES */
+
+:root[data-theme="dark"] .empty-state {
+    background: #303633;
+    border-color: #58665D;
+}
+
+/* SEARCH */
+
+:root[data-theme="dark"] .search-input-wrapper {
+    background: #303633;
+    border-color: #4B5650;
+}
+
+:root[data-theme="dark"] .search-input-wrapper input {
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .search-input-wrapper input::placeholder {
+    color: #A5ADA5;
+}
+
+:root[data-theme="dark"] .search-empty {
+    color: #B7C0B8;
+}
+
+/* FRIEND BUTTONS */
+
+:root[data-theme="dark"] .request-actions button:last-child,
+:root[data-theme="dark"] .unfriend-button {
+    background: #4B5650;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .request-actions button:last-child:hover,
+:root[data-theme="dark"] .unfriend-button:hover {
+    background: #58665D;
+}
+
+:root[data-theme="dark"] .block-button {
+    background: #252C28;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .report-button {
+    background: #593D39;
+    color: #F3C3BA;
+}
