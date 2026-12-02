@@ -585,5 +585,246 @@ select {
     color: #E5F0E3;
 }
 
+/* =========================
+   BAYOU ANNOUNCEMENT POPUP
+========================= */
+
+.announcement-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(25, 32, 27, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.announcement-overlay[hidden] {
+    display: none;
+}
+
+.announcement-popup {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background: var(--cream, #F3E9D5);
+    border-radius: 22px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: announcementAppear 0.35s ease;
+}
+
+@keyframes announcementAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADER */
+
+.announcement-header {
+    position: relative;
+    padding: 25px;
+
+    background: var(--green, #789B7D);
+    color: var(--white, #FFFDF8);
+
+    border-radius: 22px 22px 0 0;
+}
+
+.announcement-brand {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.announcement-brand span {
+    color: #F3E9D5;
+}
+
+.announcement-tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 5px 11px;
+
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.announcement-header h2 {
+    margin: 12px 0 3px;
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 32px;
+}
+
+.announcement-header p {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+}
+
+/* CONTENT */
+
+.announcement-content {
+    padding: 24px;
+    color: var(--dark, #343B36);
+}
+
+.announcement-content h3 {
+    margin: 0 0 5px;
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 21px;
+}
+
+.announcement-intro {
+    margin: 0 0 20px;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+}
+
+/* UPDATE ITEMS */
+
+.announcement-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 17px;
+}
+
+.announcement-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 13px;
+    background: var(--green, #789B7D);
+    color: white;
+
+    font-size: 20px;
+}
+
+.announcement-item h4 {
+    margin: 0 0 3px;
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+}
+
+.announcement-item p {
+    margin: 0;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+.announcement-footer {
+    margin-top: 22px;
+    padding: 16px;
+
+    border-radius: 14px;
+    background: var(--green, #789B7D);
+    color: white;
+    text-align: center;
+}
+
+.announcement-footer h4 {
+    margin: 0 0 5px;
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+}
+
+.announcement-footer p {
+    margin: 0;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+}
+
+/* CLOSE BUTTON */
+
+.announcement-close {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--dark, #343B36);
+    color: white;
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.announcement-close:hover {
+    background: var(--green, #789B7D);
+    transform: translateY(-2px);
+}
+
+.announcement-note {
+    margin: 12px 0 0;
+
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .announcement-overlay {
+        padding: 12px;
+    }
+
+    .announcement-popup {
+        max-height: 92vh;
+        border-radius: 18px;
+    }
+
+    .announcement-header {
+        padding: 21px;
+    }
+
+    .announcement-content {
+        padding: 20px;
+    }
+}
+
 
 
