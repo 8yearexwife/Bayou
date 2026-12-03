@@ -658,6 +658,10 @@ function setupBioEditor() {
     const message = document.getElementById("bioMessage");
     const cancel = document.getElementById("cancelBioButton");
 
+
+if (!edit || !form || !input || !counter || !message || !cancel) {
+    return;
+}
     edit.hidden = !isOwnProfile;
     form.hidden = true;
 
