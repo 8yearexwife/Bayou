@@ -195,9 +195,10 @@ profilePictureInput?.addEventListener("change", async () => {
         return;
     }
 
-   if (file.size > 20 * 1024 * 1024) {
-    portfolioMessage.textContent =
-        "Images must be 20 MB or smaller.";
+  if (file.size > 5 * 1024 * 1024) {
+    profilePictureMessage.textContent =
+        "Images must be 5 MB or smaller.";
+    profilePictureInput.value = "";
     return;
     }
 
@@ -437,10 +438,10 @@ portfolioForm?.addEventListener("submit", async (event) => {
         return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-        portfolioMessage.textContent =
-            "Images must be smaller than 5 MB.";
-        return;
+    if (file.size > 20 * 1024 * 1024) {
+    portfolioMessage.textContent =
+        "Images must be 20 MB or smaller.";
+    return;
     }
 
     publishPostButton.disabled = true;
