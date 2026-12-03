@@ -1,6 +1,4 @@
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,6 +71,41 @@
 
                 <p id="profileBio">Loading your bio...</p>
 
+                <!-- BIO EDITOR -->
+
+<button
+    id="editBioButton"
+    class="profile-action-button"
+    type="button"
+    hidden
+>
+    Edit Bio
+</button>
+
+<form id="bioForm" hidden>
+
+    <textarea
+        id="bioInput"
+        maxlength="200"
+        rows="4"
+        placeholder="Tell us about yourself..."
+        aria-label="Your bio"
+    ></textarea>
+
+    <p id="bioCounter">0/200</p>
+
+    <button type="submit" class="profile-action-button">
+        Save Bio
+    </button>
+
+    <button type="button" id="cancelBioButton">
+        Cancel
+    </button>
+
+    <p id="bioMessage" role="status"></p>
+
+</form>
+
                 <p class="friend-count">
                     <strong id="friendCount">0</strong> friends
                 </p>
@@ -101,54 +134,58 @@
         </section>
 
         <!-- PORTFOLIO -->
-        <section class="portfolio-section">
+       <!-- PORTFOLIO -->
 
-            <div class="portfolio-heading">
-                <h2>My Portfolio</h2>
+<section class="portfolio-section">
 
-                <button id="addPostButton" type="button">
-                    + New Post
-                </button>
-            </div>
+    <div class="portfolio-heading">
 
-            <form id="portfolioForm" class="portfolio-form" hidden>
+        <div class="portfolio-title">
+        
+            <h2>Portfolio.</h2>
+           
+        </div>
 
-                <label for="portfolioImage">
-                    Choose an image
-                </label>
+        <button id="addPostButton" type="button">
+            + New Post
+        </button>
 
-                <input
-                    type="file"
-                    id="portfolioImage"
-                    accept="image/*"
-                    required
-                >
+    </div>
 
-                <label for="portfolioCaption">
-                    Caption
-                </label>
+    <form id="portfolioForm" class="portfolio-form" hidden>
 
-                <textarea
-                    id="portfolioCaption"
-                    placeholder="Tell us about your artwork..."
-                    rows="3"
-                ></textarea>
+        <h3>Share something new</h3>
 
-                <button type="submit" id="publishPostButton">
-                    Publish Post
-                </button>
+        <label for="portfolioImage">Upload a picture</label>
 
-                <p id="portfolioMessage"></p>
+        <input
+            type="file"
+            id="portfolioImage"
+            accept="image/*"
+            required
+        >
 
-            </form>
+        <label for="portfolioCaption">Caption</label>
 
-            <div id="portfolioGallery" class="portfolio-gallery">
-                <p>Your artwork will appear here.</p>
-            </div>
+        <textarea
+            id="portfolioCaption"
+            placeholder="What's the story behind this?"
+            rows="3"
+        ></textarea>
 
-        </section>
+        <button type="submit" id="publishPostButton">
+            Publish Post
+        </button>
 
-    </main>
+        <p id="portfolioMessage" role="status"></p>
+
+    </form>
+
+    <div id="portfolioGallery" class="portfolio-gallery">
+        <p>Your memories will appear here. 🌿</p>
+    </div>
+
+</section>
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
