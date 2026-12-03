@@ -36,91 +36,6 @@ async function getCurrentUser() {
     return data.user;
 }
 
-
-// SEARCH USERS
-searchForm?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const username = searchInput.value.trim();
-    if (!username) return;
-
-    searchMessage.textContent = "Searching...";
-    searchResults.innerHTML = "";
-
-    const user = await getCurrentUser();
-
-    if (!user) {
-        searchMessage.textContent = "Please log in again.";
-        return;
-    }
-
-    const { data: users, error } = await supabaseClient
-        .from("profiles")
-        .select("id, username, bio, avatar_url")
-        .ilike("username", `%${username}%`)
-        .neq("id", user.id)
-        .limit(20);
-
-    if (error) {
-        console.error(error);
-        searchMessage.textContent = "Couldn't search for users.";
-        return;
-    }
-
-    if (!users.length) {
-        searchMessage.textContent = "No users found.";
-        return;
-    }
-
-    searchMessage.textContent = `${users.length} user(s) found.`;
-
-    for (const foundUser of users) {
-        const card = document.createElement("div");
-        card.className = "user-result";
-
-       const name = document.createElement("h3");
-name.appendChild(createProfileLink(foundUser.username));
-
-        const bio = document.createElement("p");
-        bio.textContent = foundUser.bio || "Bayou member";
-
-        const sendButton = document.createElement("button");
-        sendButton.type = "button";
-        sendButton.className = "send-friend-button";
-        sendButton.textContent = "＋ Add Friend";
-
-        sendButton.addEventListener("click", async () => {
-            sendButton.disabled = true;
-            sendButton.textContent = "Sending...";
-
-            const { error } = await supabaseClient
-                .from("friend_requests")
-                .insert({
-                    sender_id: user.id,
-                    receiver_id: foundUser.id
-                });
-
-            if (error) {
-                console.error(error);
-                searchMessage.textContent =
-                    error.code === "23505"
-                        ? "A request already exists."
-                        : error.message;
-
-                sendButton.disabled = false;
-                sendButton.textContent = "＋ Add Friend";
-                return;
-            }
-
-            sendButton.textContent = "Request Sent ✓";
-        });
-
-        card.append(name, bio, sendButton);
-        searchResults.appendChild(card);
-    }
-});
-
-
 // LOAD FRIENDS
 async function loadFriends() {
     const user = await getCurrentUser();
@@ -385,3 +300,202 @@ async function initializeFriendsPage() {
 
 initializeFriendsPage();
 
+/* =========================
+   BAYOU DISCOVER MEMBERS
+========================= */
+
+const discoverList = document.getElementById("discoverList");
+const discoverSearch = document.getElementById("discoverSearch");
+const discoverForm = document.getElementById("discoverForm");
+const discoverMessage = document.getElementById("discoverMessage");
+const discoverMore = document.getElementById("discoverMore");
+
+let discoverOffset = 0;
+let discoverTerm = "";
+let discoverLoading = false;
+
+async function loadDiscoverProfiles(reset = true) {
+
+    if (!discoverList || discoverLoading) return;
+
+    discoverLoading = true;
+    discoverMore.disabled = true;
+
+    const searchButton = discoverForm.querySelector("button");
+    searchButton.disabled = true;
+
+    if (reset) {
+        discoverOffset = 0;
+        discoverList.replaceChildren();
+        discoverMore.hidden = true;
+        discoverTerm = discoverSearch.value.trim();
+    }
+
+    discoverMessage.textContent = "Loading members...";
+
+    try {
+
+        const user = await getCurrentUser();
+
+        if (!user) {
+            discoverMessage.textContent = "Please log in first.";
+            return;
+        }
+
+        // CHECK BLOCKED USERS
+
+        const { data: blocks, error: blockError } =
+            await supabaseClient
+                .from("user_blocks")
+                .select("blocker_id, blocked_id")
+                .or(
+                    `blocker_id.eq.${user.id},blocked_id.eq.${user.id}`
+                );
+
+        if (blockError) throw blockError;
+
+        const blockedIds = blocks.map(block =>
+            block.blocker_id === user.id
+                ? block.blocked_id
+                : block.blocker_id
+        );
+
+        // RETRIEVE ALL ELIGIBLE PROFILES
+
+        let query = supabaseClient
+            .from("profiles")
+            .select("id, username, bio, avatar_url, banner_url")
+            .neq("id", user.id)
+            .order("username", { ascending: true })
+            .order("id", { ascending: true });
+
+        if (blockedIds.length) {
+            query = query.not(
+                "id", "in", `(${blockedIds.join(",")})`
+            );
+        }
+
+        if (discoverTerm) {
+            query = query.ilike(
+                "username", `%${discoverTerm}%`
+            );
+        }
+
+        const { data: profiles, error } = await query.range(
+            discoverOffset,
+            discoverOffset + 24
+        );
+
+        if (error) throw error;
+
+        // DISPLAY PROFILE CARDS
+
+        for (const profile of profiles.slice(0, 24)) {
+
+            const card = document.createElement("a");
+            card.className = "discover-card";
+
+            card.href = "profile.html?username=" +
+                encodeURIComponent(profile.username);
+
+            // BANNER
+
+            const banner = document.createElement("div");
+            banner.className = "discover-banner";
+
+            if (profile.banner_url) {
+
+                const image = document.createElement("img");
+                image.src = profile.banner_url;
+                image.alt = "";
+                image.loading = "lazy";
+
+                image.onerror = () => image.remove();
+
+                banner.appendChild(image);
+            }
+
+            // PROFILE PICTURE
+
+            const avatar = document.createElement("div");
+            avatar.className = "discover-avatar";
+
+            if (profile.avatar_url) {
+
+                const image = document.createElement("img");
+                image.src = profile.avatar_url;
+                image.alt = "";
+                image.loading = "lazy";
+
+                image.onerror = () => {
+                    avatar.textContent = "🐊";
+                };
+
+                avatar.appendChild(image);
+
+            } else {
+
+                avatar.textContent = "🐊";
+
+            }
+
+            // PROFILE INFORMATION
+
+            const info = document.createElement("div");
+            info.className = "discover-info";
+
+            const username = document.createElement("h4");
+            username.textContent = "@" + profile.username;
+
+            const bio = document.createElement("p");
+            bio.textContent = profile.bio || "Bayou member";
+
+            const link = document.createElement("span");
+            link.className = "discover-profile-link";
+            link.textContent = "View profile →";
+
+            info.append(username, bio, link);
+            card.append(banner, avatar, info);
+
+            discoverList.appendChild(card);
+        }
+
+        discoverOffset += Math.min(profiles.length, 24);
+        discoverMore.hidden = profiles.length <= 24;
+
+        discoverMessage.textContent = discoverOffset
+            ? ""
+            : "No members found.";
+
+    } catch (error) {
+
+        console.error("Discover error:", error);
+
+        discoverMessage.textContent =
+            "Couldn't load members.";
+
+    } finally {
+
+        discoverLoading = false;
+        discoverMore.disabled = false;
+        searchButton.disabled = false;
+
+    }
+}
+
+/* SEARCH */
+
+discoverForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    loadDiscoverProfiles();
+});
+
+/* LOAD MORE MEMBERS */
+
+discoverMore?.addEventListener("click", () => {
+    loadDiscoverProfiles(false);
+});
+
+/* LOAD DISCOVER AUTOMATICALLY */
+
+loadDiscoverProfiles();

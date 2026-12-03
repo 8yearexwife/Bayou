@@ -64,6 +64,8 @@ async function loadProfile() {
     // CHECK IF THIS IS YOUR OWN PROFILE
     isOwnProfile = currentProfile.id === currentUser.id;
 
+    setupBioEditor();
+
     // DISPLAY PROFILE INFORMATION
     document.getElementById("profileUsername").textContent =
         "@" + profile.username;
@@ -193,11 +195,11 @@ profilePictureInput?.addEventListener("change", async () => {
         return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-        profilePictureMessage.textContent =
-            "Profile pictures must be smaller than 5 MB.";
-        profilePictureInput.value = "";
-        return;
+   if (file.size > 20 * 1024 * 1024) {
+    portfolioMessage.textContent =
+        "Images must be 20 MB or smaller.";
+    return;
+}
     }
 
     editProfilePictureButton.disabled = true;
@@ -645,3 +647,77 @@ async function initializeProfile() {
 
 initializeProfile();
 
+/* PROFILE BIO EDITOR */
+
+function setupBioEditor() {
+
+    const edit = document.getElementById("editBioButton");
+    const form = document.getElementById("bioForm");
+    const input = document.getElementById("bioInput");
+    const counter = document.getElementById("bioCounter");
+    const message = document.getElementById("bioMessage");
+    const cancel = document.getElementById("cancelBioButton");
+
+    edit.hidden = !isOwnProfile;
+    form.hidden = true;
+
+    if (!isOwnProfile) return;
+
+    edit.onclick = () => {
+        input.value = currentProfile.bio || "";
+        counter.textContent = `${input.value.length}/200`;
+        message.textContent = "";
+        form.hidden = false;
+        edit.hidden = true;
+        input.focus();
+    };
+
+    input.oninput = () => {
+        counter.textContent = `${input.value.length}/200`;
+    };
+
+    cancel.onclick = () => {
+        form.hidden = true;
+        edit.hidden = false;
+    };
+
+    form.onsubmit = async event => {
+
+        event.preventDefault();
+
+        if (!isOwnProfile || !currentUser) return;
+
+        const bio = input.value.trim();
+        const button = form.querySelector('[type="submit"]');
+
+        if (bio.length > 200) return;
+
+        button.disabled = true;
+        message.textContent = "Saving...";
+
+        try {
+            const { data, error } = await client
+                .from("profiles")
+                .update({ bio })
+                .eq("id", currentUser.id)
+                .select("bio")
+                .single();
+
+            if (error) throw error;
+
+            currentProfile.bio = data.bio;
+
+            document.getElementById("profileBio").textContent =
+                data.bio || "No bio added yet.";
+
+            form.hidden = true;
+            edit.hidden = false;
+
+        } catch (error) {
+            console.error("Bio error:", error);
+            message.textContent = "Couldn't save your bio.";
+        } finally {
+            button.disabled = false;
+        }
+    };
+}

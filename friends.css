@@ -579,3 +579,215 @@ body {
     background: #593D39;
     color: #F3C3BA;
 }
+
+/* =========================
+   BAYOU DISCOVER
+========================= */
+
+.discover-section {
+    background: var(--cream, #F4E9D6);
+    color: var(--dark, #343B36);
+    border-radius: 18px;
+    padding: 16px;
+    margin: 20px 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER */
+
+.discover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.discover-header h2 {
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.discover-header span {
+    color: var(--green-dark, #65866B);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.discover-description {
+    font-size: 12px;
+    color: var(--muted, #858B84);
+    margin: 5px 0 15px;
+}
+
+/* SEARCH */
+
+.discover-search-form {
+    display: flex;
+    gap: 8px;
+}
+
+#discoverSearch {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white, #FFFDF8);
+    color: var(--dark, #343B36);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.discover-search-form button,
+#discoverMore {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #65866B;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.discover-title {
+    margin: 20px 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* PROFILE GRID */
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* PROFILE CARD */
+
+.discover-card {
+    display: block;
+    background: var(--white, #FFFDF8);
+    color: var(--dark, #343B36);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: 0.2s ease;
+    min-width: 0;
+}
+
+.discover-card:hover {
+    transform: translateY(-3px);
+}
+
+/* PROFILE BANNER */
+
+.discover-banner {
+    width: 100%;
+    height: 120px;
+    background: #789B7D;
+    overflow: hidden;
+}
+
+.discover-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* PROFILE PICTURE */
+
+.discover-avatar {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 4px solid var(--white, #FFFDF8);
+    border-radius: 50%;
+    background: #789B7D;
+    overflow: hidden;
+    font-size: 26px;
+}
+
+.discover-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* PROFILE INFORMATION */
+
+.discover-info {
+    padding: 10px 12px 14px;
+}
+
+.discover-info h4 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.discover-info p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted, #858B84);
+    overflow-wrap: anywhere;
+}
+
+.discover-profile-link {
+    display: block;
+    margin-top: 10px;
+    color: var(--green-dark, #65866B);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#discoverMessage {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+#discoverMore {
+    width: 100%;
+    margin-top: 15px;
+}
+
+#discoverMore[hidden] {
+    display: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .discover-section {
+        padding: 10px;
+    }
+
+    .discover-grid {
+        gap: 8px;
+    }
+
+    .discover-banner {
+        height: 90px;
+    }
+
+    .discover-avatar {
+        width: 52px;
+        height: 52px;
+        margin-top: -26px;
+    }
+
+    .discover-info h4 {
+        font-size: 12px;
+    }
+
+}

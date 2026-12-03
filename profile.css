@@ -403,3 +403,55 @@ button:disabled {
 :root[data-theme="dark"] .bottom-nav a.active {
     color: #A5C4A5;
 }
+
+/* PROFILE BIO */
+
+#profileBio {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+#editBioButton {
+    margin: 8px 0;
+}
+
+#bioForm {
+    margin: 15px 0;
+}
+
+#bioInput {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+#bioCounter {
+    text-align: right;
+    font-size: 12px;
+}
+
+#cancelBioButton {
+    background: transparent;
+    color: var(--dark);
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#bioMessage {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+#bioForm[hidden],
+#editBioButton[hidden] {
+    display: none;
+}

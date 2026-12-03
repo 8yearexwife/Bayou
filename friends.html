@@ -87,47 +87,54 @@
 
         <!-- SEARCH FOR USERS -->
 
-        <section class="search-section">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Find Artists</h2>
-                    <p>Discover your next creative connection.</p>
-                </div>
-            </div>
-
-            <form id="userSearchForm" class="search-form">
-
-                <div class="search-input-wrapper">
-                    <span>⌕</span>
-
-                    <input
-                        type="text"
-                        id="userSearch"
-                        placeholder="Search by username..."
-                        autocomplete="off"
-                        required
-                    >
-                </div>
-
-                <button type="submit" id="searchButton">
-                    Search
-                </button>
-
-            </form>
-
             <div id="searchMessage" class="search-message"></div>
 
             <div id="searchResults" class="search-results">
 
                 <div class="search-empty">
                     <span class="search-empty-icon">✿</span>
-                    <p>Search for other artists to connect with them.</p>
+                    <p>Search for other users to connect with them.</p>
                 </div>
 
             </div>
 
         </section>
+
+        <!-- DISCOVER FRIENDS -->
+
+<section class="discover-section">
+
+    <div class="discover-header">
+        <h2>discover.</h2>
+        <span>bayou 🐊</span>
+    </div>
+
+    <p class="discover-description">
+        Meet new people and make connections.
+    </p>
+
+    <form id="discoverForm" class="discover-search-form">
+        <input
+            type="search"
+            id="discoverSearch"
+            placeholder="Search usernames..."
+            autocomplete="off"
+            aria-label="Search usernames"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <h3 class="discover-title">Explore members</h3>
+
+    <p id="discoverMessage" role="status"></p>
+
+    <div id="discoverList" class="discover-grid"></div>
+
+    <button type="button" id="discoverMore" hidden>
+        Load more
+    </button>
+
+</section>
 
     </main>
 
