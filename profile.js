@@ -199,7 +199,6 @@ profilePictureInput?.addEventListener("change", async () => {
     portfolioMessage.textContent =
         "Images must be 20 MB or smaller.";
     return;
-}
     }
 
     editProfilePictureButton.disabled = true;
