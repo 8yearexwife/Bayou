@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roulette | bayou</title>
+
+    <link rel="stylesheet" href="roulette.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="friends.html" class="logo">bayou 🐊</a>
+        <a href="friends.html" class="back-link">Back to Friends</a>
+    </header>
+
+    <main class="roulette-container">
+
+        <h1>roulette.</h1>
+        <p class="subtitle">A little spin. A new connection.</p>
+
+        <div class="wheel-container">
+
+            <div class="wheel-pointer"></div>
+
+            <div class="wheel" id="rouletteWheel">
+
+                <span>💬</span>
+                <span>🍀</span>
+                <span>🌿</span>
+                <span>✨</span>
+                <span>🐊</span>
+                <span>♡</span>
+
+            </div>
+
+            <div class="wheel-center">🐊</div>
+
+        </div>
+
+        <h2>Meet someone new.</h2>
+
+        <p id="rouletteStatus" role="status">
+            One spin could start a new friendship.
+        </p>
+
+        <button id="spinButton" type="button">
+            Spin the wheel
+        </button>
+
+        <p class="roulette-note">
+            Anonymous · Text only · Opt-in
+        </p>
+
+    </main>
+
+    <script>
+        const wheel = document.getElementById("rouletteWheel");
+        const spinButton = document.getElementById("spinButton");
+        const status = document.getElementById("rouletteStatus");
+
+        let rotation = 0;
+
+        spinButton.addEventListener("click", () => {
+
+            spinButton.disabled = true;
+
+            status.textContent = "Spinning...";
+
+            rotation += 1800 + Math.floor(Math.random() * 360);
+
+            wheel.style.transform = `rotate(${rotation}deg)`;
+
+            setTimeout(() => {
+
+                status.textContent =
+                    "Spin complete! Matchmaking coming soon.";
+
+                spinButton.textContent = "Spin again";
+                spinButton.disabled = false;
+
+            }, 3000);
+
+        });
+    </script>
+
+</body>
+</html>

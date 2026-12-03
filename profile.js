@@ -641,8 +641,13 @@ async function initializeProfile() {
     await loadProfile();
 
     if (currentProfile) {
+
+        setupProfileConnections();
+
         await loadPortfolioPosts();
+
     }
+
 }
 
 initializeProfile();
@@ -724,4 +729,195 @@ if (!edit || !form || !input || !counter || !message || !cancel) {
             button.disabled = false;
         }
     };
+}
+
+/* PROFILE CONNECTIONS */
+
+async function setupProfileConnections() {
+
+    const actions = document.getElementById("profileConnections");
+    const friend = document.getElementById("addFriendButton");
+    const follow = document.getElementById("followButton");
+    const message = document.getElementById("connectionMessage");
+
+    if (!actions || !friend || !follow || !message) return;
+
+    actions.hidden = true;
+
+    if (isOwnProfile || !currentUser || !currentProfile) return;
+
+    const myId = currentUser.id;
+    const theirId = currentProfile.id;
+
+    let isFollowing = false;
+
+    try {
+
+        const { data: allowed, error: blockError } =
+            await client.rpc("bayou_can_connect", {
+                target_id: theirId
+            });
+
+        if (blockError) throw blockError;
+        if (!allowed) return;
+
+        actions.hidden = false;
+
+        // CHECK FRIENDSHIP
+
+        const { data: requests, error: friendError } =
+            await client
+                .from("friend_requests")
+                .select("sender_id, receiver_id, status")
+                .or(
+                    `and(sender_id.eq.${myId},receiver_id.eq.${theirId}),and(sender_id.eq.${theirId},receiver_id.eq.${myId})`
+                );
+
+        if (friendError) throw friendError;
+
+        const accepted = requests.find(
+            request => request.status === "accepted"
+        );
+
+        const pending = requests.find(
+            request => request.status === "pending"
+        );
+
+        if (accepted) {
+
+            friend.textContent = "✓ Friends";
+
+        } else if (pending) {
+
+            friend.textContent =
+                pending.sender_id === myId
+                    ? "✓ Request Sent"
+                    : "Request Received";
+
+        } else if (requests.length) {
+
+            friend.textContent = "Request Unavailable";
+
+        } else {
+
+            friend.textContent = "+ Add Friend";
+            friend.disabled = false;
+
+        }
+
+        // CHECK FOLLOW STATUS
+
+        const { data: existingFollow, error: followError } =
+            await client
+                .from("profile_follows")
+                .select("follower_id")
+                .eq("follower_id", myId)
+                .eq("following_id", theirId)
+                .maybeSingle();
+
+        if (followError) throw followError;
+
+        isFollowing = !!existingFollow;
+
+        updateFollowButton();
+        follow.disabled = false;
+
+    } catch (error) {
+
+        console.error("Connection error:", error);
+        actions.hidden = false;
+        friend.disabled = true;
+        follow.disabled = true;
+        message.textContent = "Couldn't load connections.";
+        return;
+
+    }
+
+    // SEND FRIEND REQUEST
+
+    friend.onclick = async () => {
+
+        friend.disabled = true;
+        friend.textContent = "Sending...";
+        message.textContent = "";
+
+        const { error } = await client
+            .from("friend_requests")
+            .insert({
+                sender_id: myId,
+                receiver_id: theirId
+            });
+
+        if (error) {
+
+            console.error(error);
+
+            if (error.code === "23505") {
+                friend.textContent = "Request Already Exists";
+                return;
+            }
+
+            message.textContent = "Couldn't send request.";
+            friend.textContent = "+ Add Friend";
+            friend.disabled = false;
+            return;
+
+        }
+
+        friend.textContent = "✓ Request Sent";
+
+    };
+
+    // FOLLOW / UNFOLLOW
+
+    follow.onclick = async () => {
+
+        follow.disabled = true;
+        message.textContent = "";
+
+        try {
+
+            const result = isFollowing
+                ? await client
+                    .from("profile_follows")
+                    .delete()
+                    .eq("follower_id", myId)
+                    .eq("following_id", theirId)
+
+                : await client
+                    .from("profile_follows")
+                    .insert({
+                        follower_id: myId,
+                        following_id: theirId
+                    });
+
+            if (result.error) throw result.error;
+
+            isFollowing = !isFollowing;
+            updateFollowButton();
+
+        } catch (error) {
+
+            console.error(error);
+            message.textContent = "Couldn't update follow.";
+
+        } finally {
+
+            follow.disabled = false;
+
+        }
+
+    };
+
+    function updateFollowButton() {
+
+        follow.textContent = isFollowing
+            ? "✓ Following"
+            : "+ Follow";
+
+        follow.classList.toggle("following", isFollowing);
+        follow.setAttribute("aria-pressed", String(isFollowing));
+
+    }
+
 }
