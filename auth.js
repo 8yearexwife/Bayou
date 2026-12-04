@@ -90,7 +90,7 @@ forgotPassword?.addEventListener("click", async (event) => {
 
   const { error } =
     await supabaseClient.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + "/reset-password.html"
+     redirectTo: window.location.origin + "/"
     });
 
   if (error) {
@@ -98,4 +98,76 @@ forgotPassword?.addEventListener("click", async (event) => {
   } else {
     showMessage("Password reset instructions have been sent.", "success");
   }
+});
+
+/* PASSWORD RESET */
+
+const resetForm = document.getElementById("resetPasswordForm");
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    if (event === "PASSWORD_RECOVERY" && session && resetForm) {
+
+        loginForm.hidden = true;
+        resetForm.hidden = false;
+
+        if (googleButton) googleButton.hidden = true;
+
+        showMessage("Enter your new password.", "success");
+    }
+
+});
+
+resetForm?.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const password = document.getElementById("newPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+        showMessage("Passwords do not match.");
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Use at least 8 characters.");
+        return;
+    }
+
+    const button = resetForm.querySelector("button");
+    button.disabled = true;
+
+    try {
+        const { error } = await supabaseClient.auth.updateUser({
+            password: password
+        });
+
+        if (error) throw error;
+
+        const { error: logoutError } =
+            await supabaseClient.auth.signOut();
+
+        if (logoutError) {
+            showMessage("Password updated. Please log out before signing in again.");
+            return;
+        }
+
+        resetForm.reset();
+        resetForm.hidden = true;
+        loginForm.hidden = false;
+
+        if (googleButton) googleButton.hidden = false;
+
+        showMessage(
+            "Password updated! You can now log in.",
+            "success"
+        );
+
+    } catch (error) {
+        showMessage(error.message);
+    } finally {
+        button.disabled = false;
+    }
+
 });

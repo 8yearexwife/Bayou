@@ -20,7 +20,7 @@
             <h1 class="logo">bayou 🐊</h1>
 
             <p class="tagline">
-                Meet artists, make friends.
+                Meet anons, make friends.
             </p>
         </header>
 
@@ -29,9 +29,7 @@
 
             <h2>Welcome back!</h2>
 
-            <p class="subtitle">
-                Find your creative people.
-            </p>
+           
 
             <div id="message" class="message"></div>
 
@@ -79,6 +77,40 @@
 
             </form>
 
+                <form id="resetPasswordForm" hidden>
+
+        <h2>Reset your password</h2>
+
+        <div class="form-group">
+            <label for="newPassword">New password</label>
+
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="Enter your new password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Confirm password</label>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm your new password"
+                autocomplete="new-password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="auth-button">
+            Reset Password
+        </button>
+
+    </form>
             <div class="divider">
                 <p>OR</p>
             </div>
