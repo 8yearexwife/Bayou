@@ -277,3 +277,194 @@ if (createPostButton) {
 
 loadPosts();
 
+/* BAYOU NOTIFICATIONS */
+
+(async function initializeNotifications() {
+
+    const db = window.supabaseClient;
+    const button = document.getElementById("notificationButton");
+    const panel = document.getElementById("notificationPanel");
+    const list = document.getElementById("notificationList");
+    const count = document.getElementById("notificationCount");
+    const markRead = document.getElementById("markNotificationsRead");
+
+    if (!db || !button || !panel || !list || !count || !markRead) return;
+
+    const { data: authData, error: authError } =
+        await db.auth.getUser();
+
+    if (authError || !authData.user) return;
+
+    const userId = authData.user.id;
+    let latestRequest = 0;
+
+    async function loadNotifications() {
+
+        const request = ++latestRequest;
+
+        const [result, unread] = await Promise.all([
+
+            db.from("bayou_notifications")
+                .select(`
+                    id, kind, read_at, created_at,
+                    actor:profiles!bayou_notifications_actor_id_fkey(username)
+                `)
+                .eq("recipient_id", userId)
+                .order("created_at", { ascending: false })
+                .limit(20),
+
+            db.from("bayou_notifications")
+                .select("id", { count: "exact", head: true })
+                .eq("recipient_id", userId)
+                .is("read_at", null)
+
+        ]);
+
+        if (request !== latestRequest) return;
+
+        if (result.error || unread.error) {
+            console.error(result.error || unread.error);
+            list.textContent = "Couldn't load notifications.";
+            return;
+        }
+
+        list.replaceChildren();
+
+        const unreadCount = unread.count || 0;
+
+        count.textContent = unreadCount > 99
+            ? "99+"
+            : unreadCount;
+
+        count.hidden = unreadCount === 0;
+
+        button.setAttribute(
+            "aria-label",
+            `Notifications, ${unreadCount} unread`
+        );
+
+        if (!result.data.length) {
+            list.textContent = "No notifications yet. 🐊";
+            return;
+        }
+
+        for (const notification of result.data) {
+
+            const username = notification.actor?.username;
+
+            const item = document.createElement("a");
+            item.className = "notification-item";
+
+            if (!notification.read_at) {
+                item.classList.add("unread");
+            }
+
+            const name = username
+                ? "@" + username
+                : "A Bayou member";
+
+            if (notification.kind === "friend_request") {
+
+                item.textContent =
+                    `👋 ${name} sent you a friend request.`;
+
+                item.href = "friends.html";
+
+            } else {
+
+                item.textContent =
+                    `💚 ${name} started following you.`;
+
+                item.href = username
+                    ? "profile.html?username=" +
+                        encodeURIComponent(username)
+                    : "friends.html";
+            }
+
+            const time = document.createElement("small");
+
+            time.textContent =
+                new Date(notification.created_at).toLocaleString();
+
+            item.appendChild(time);
+            list.appendChild(item);
+        }
+    }
+
+    // OPEN AND CLOSE
+
+    button.addEventListener("click", () => {
+
+        panel.hidden = !panel.hidden;
+
+        button.setAttribute(
+            "aria-expanded",
+            String(!panel.hidden)
+        );
+
+        if (!panel.hidden) loadNotifications();
+
+    });
+
+    document.addEventListener("click", event => {
+        if (!panel.contains(event.target) &&
+            !button.contains(event.target)) {
+
+            panel.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    // MARK ALL AS READ
+
+    markRead.addEventListener("click", async () => {
+
+        markRead.disabled = true;
+
+        try {
+            const { error } = await db
+                .from("bayou_notifications")
+                .update({ read_at: new Date().toISOString() })
+                .eq("recipient_id", userId)
+                .is("read_at", null);
+
+            if (error) throw error;
+
+            await loadNotifications();
+
+        } catch (error) {
+            console.error(error);
+            alert("Couldn't mark notifications as read.");
+        } finally {
+            markRead.disabled = false;
+        }
+
+    });
+
+    // REALTIME UPDATES
+
+    db.channel("bayou-notifications-" + userId)
+        .on("postgres_changes", {
+            event: "INSERT",
+            schema: "public",
+            table: "bayou_notifications",
+            filter: `recipient_id=eq.${userId}`
+        }, loadNotifications)
+        .on("postgres_changes", {
+            event: "UPDATE",
+            schema: "public",
+            table: "bayou_notifications",
+            filter: `recipient_id=eq.${userId}`
+        }, loadNotifications)
+        .subscribe(status => {
+            if (status === "SUBSCRIBED") {
+                loadNotifications();
+            }
+        });
+
+    window.addEventListener("focus", loadNotifications);
+
+    await loadNotifications();
+
+})();
+
