@@ -903,3 +903,57 @@ select {
 #notificationCount[hidden] {
     display: none;
 }
+
+/* ==============================
+   BAYOU POST LIKES
+============================== */
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 2px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(125, 157, 130, 0.2);
+}
+
+.post-like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: #7D9D82;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.post-like-button:hover {
+    background: rgba(125, 157, 130, 0.12);
+}
+
+.like-heart {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.like-count {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.post-like-button.liked {
+    color: #65866B;
+}
+
+.post-like-button:active .like-heart {
+    transform: scale(0.85);
+}
+
+.post-like-button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
