@@ -644,7 +644,10 @@ async function initializeProfile() {
 
         setupProfileConnections();
 
-        await loadPortfolioPosts();
+        await Promise.all([
+            loadPortfolioPosts(),
+            loadProfilePosts()
+        ]);
 
     }
 
@@ -919,5 +922,189 @@ async function setupProfileConnections() {
         follow.setAttribute("aria-pressed", String(isFollowing));
 
     }
+
+}
+
+/* ==============================
+   PROFILE NAVIGATION TABS
+============================== */
+
+function initializeProfileTabs() {
+
+    const tabs = document.querySelectorAll(".profile-tab");
+    const panels = document.querySelectorAll(".profile-panel");
+
+    tabs.forEach(tab => {
+
+        tab.addEventListener("click", () => {
+
+            const target = document.getElementById(tab.dataset.tab);
+
+            if (!target) return;
+
+            // Remove active state from all tabs
+            tabs.forEach(item => {
+                item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+            // Hide all content panels
+            panels.forEach(panel => {
+                panel.classList.remove("active");
+                panel.hidden = true;
+            });
+
+            // Activate selected tab
+            tab.classList.add("active");
+            tab.setAttribute("aria-pressed", "true");
+
+            // Display selected panel
+            target.hidden = false;
+            target.classList.add("active");
+
+            // Synchronize biography
+            if (tab.dataset.tab === "about") {
+
+                const profileBio = document.getElementById("profileBio");
+                const aboutBio = document.getElementById("aboutBio");
+
+                if (profileBio && aboutBio) {
+                    aboutBio.textContent = profileBio.textContent;
+                }
+
+            }
+
+        });
+
+    });
+
+    // Set default tab
+    const defaultTab = document.querySelector(
+        '.profile-tab[data-tab="posts"]'
+    );
+
+    if (defaultTab) {
+        defaultTab.click();
+    }
+
+}
+
+initializeProfileTabs();
+
+/* ==============================
+   LOAD PROFILE POSTS
+============================== */
+
+async function loadProfilePosts() {
+
+    const container =
+        document.getElementById("profilePosts");
+
+    if (!container || !currentProfile) return;
+
+    container.textContent = "Loading posts...";
+
+    const { data: posts, error } = await client
+        .from("posts")
+        .select(`
+            id,
+            user_id,
+            content,
+            media_url,
+            media_type,
+            created_at
+        `)
+        .eq("user_id", currentProfile.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+
+        console.error("Profile posts error:", error);
+
+        container.textContent =
+            "Couldn't load posts.";
+
+        return;
+    }
+
+    container.replaceChildren();
+
+    if (!posts || posts.length === 0) {
+
+        container.textContent = "No posts yet. 🌿";
+
+        return;
+    }
+
+    posts.forEach(post => {
+
+        const card = document.createElement("article");
+
+        card.className = "profile-post-card";
+
+        // POST AUTHOR
+
+        const author = document.createElement("div");
+
+        author.className = "profile-post-author";
+
+        if (currentProfile.avatar_url) {
+
+            const avatar = document.createElement("img");
+
+            avatar.src = currentProfile.avatar_url;
+            avatar.alt = "Profile picture";
+
+            author.appendChild(avatar);
+        }
+
+        const username = document.createElement("strong");
+
+        username.textContent =
+            "@" + currentProfile.username;
+
+        author.appendChild(username);
+        card.appendChild(author);
+
+        // POST CONTENT
+
+        if (post.content) {
+
+            const content = document.createElement("p");
+
+            content.className = "profile-post-content";
+            content.textContent = post.content;
+
+            card.appendChild(content);
+        }
+
+        // IMAGE OR GIF
+
+        if (post.media_url && post.media_type !== "text") {
+
+            const image = document.createElement("img");
+
+            image.className = "profile-post-media";
+            image.src = post.media_url;
+            image.alt = "Shared image";
+            image.loading = "lazy";
+
+            card.appendChild(image);
+        }
+
+        // POST DATE
+
+        const date = document.createElement("small");
+
+        date.className = "profile-post-date";
+
+        date.textContent =
+            new Date(post.created_at).toLocaleDateString();
+
+        card.appendChild(date);
+
+        container.appendChild(card);
+
+    });
 
 }

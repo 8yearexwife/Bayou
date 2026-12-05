@@ -1,3 +1,7 @@
+/* ==============================
+   BAYOU ROULETTE
+============================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
@@ -6,12 +10,22 @@
     --cream: #F4E9D6;
     --forest: #2E3A34;
     --text: #343B36;
+    --card: #FEFDF9;
+    --border: #D5DCCB;
+    --danger: #A85B5B;
+    --incoming: #E5EBDD;
 }
+
+/* GLOBAL RESET */
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 body {
@@ -21,7 +35,34 @@ body {
     min-height: 100vh;
 }
 
-/* NAVIGATION */
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--green-dark);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
 
 .topbar {
     display: flex;
@@ -46,7 +87,13 @@ body {
     text-decoration: none;
 }
 
-/* ROULETTE */
+.back-link:hover {
+    color: var(--green-dark);
+}
+
+/* ==============================
+   ROULETTE LOBBY
+============================== */
 
 .roulette-container {
     width: 92%;
@@ -63,12 +110,18 @@ h1 {
     letter-spacing: -2px;
 }
 
+h2 {
+    font-size: 19px;
+}
+
 .subtitle {
     color: var(--green-dark);
     font-size: 13px;
 }
 
-/* SPIN WHEEL */
+/* ==============================
+   SPIN WHEEL
+============================== */
 
 .wheel-container {
     position: relative;
@@ -103,12 +156,35 @@ h1 {
     font-size: 26px;
 }
 
-.wheel span:nth-child(1) { top: 22%; left: 66%; }
-.wheel span:nth-child(2) { top: 50%; left: 82%; }
-.wheel span:nth-child(3) { top: 78%; left: 66%; }
-.wheel span:nth-child(4) { top: 78%; left: 34%; }
-.wheel span:nth-child(5) { top: 50%; left: 18%; }
-.wheel span:nth-child(6) { top: 22%; left: 34%; }
+.wheel span:nth-child(1) {
+    top: 22%;
+    left: 66%;
+}
+
+.wheel span:nth-child(2) {
+    top: 50%;
+    left: 82%;
+}
+
+.wheel span:nth-child(3) {
+    top: 78%;
+    left: 66%;
+}
+
+.wheel span:nth-child(4) {
+    top: 78%;
+    left: 34%;
+}
+
+.wheel span:nth-child(5) {
+    top: 50%;
+    left: 18%;
+}
+
+.wheel span:nth-child(6) {
+    top: 22%;
+    left: 34%;
+}
 
 .wheel-pointer {
     position: absolute;
@@ -137,15 +213,14 @@ h1 {
     pointer-events: none;
 }
 
-/* CONTROLS */
-
-h2 {
-    font-size: 19px;
-}
+/* ==============================
+   MATCHMAKING CONTROLS
+============================== */
 
 #rouletteStatus {
     margin: 8px 0 20px;
     font-size: 12px;
+    min-height: 20px;
 }
 
 #spinButton {
@@ -155,17 +230,27 @@ h2 {
     border-radius: 12px;
     background: var(--green-dark);
     color: white;
-    font: 600 14px 'Poppins', sans-serif;
-    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-#spinButton:hover {
+#spinButton:hover:not(:disabled) {
     background: #526F58;
 }
 
-#spinButton:disabled {
-    opacity: 0.6;
-    cursor: wait;
+#cancelSearch {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    border: 1px solid var(--green-dark);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+}
+
+#cancelSearch:hover {
+    background: rgba(120, 155, 125, 0.12);
 }
 
 .roulette-note {
@@ -174,8 +259,401 @@ h2 {
     font-size: 11px;
 }
 
+.roulette-safety {
+    margin-top: 18px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   ANONYMOUS CHAT
+============================== */
+
+#rouletteChat {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    min-height: 480px;
+}
+
+.roulette-container:has(#rouletteChat:not([hidden])) {
+    max-width: 650px;
+    padding: 18px;
+}
+
+/* CHAT HEADER */
+
+.roulette-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.anonymous-avatar {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.anonymous-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.anonymous-info h2 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+#connectionStatus {
+    color: var(--green-dark);
+    font-size: 11px;
+}
+
+#leaveChat {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* ==============================
+   CHAT ACTIONS
+============================== */
+
+.roulette-chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px 0;
+}
+
+.roulette-chat-actions button {
+    background: var(--incoming);
+    color: var(--text);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.roulette-chat-actions button:hover {
+    border-color: var(--green);
+}
+
+#revealProfile {
+    background: var(--green-dark);
+    color: white;
+}
+
+#blockMatch,
+#reportMatch {
+    background: transparent;
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+/* SYSTEM MESSAGE */
+
+#rouletteSystemMessage {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: var(--incoming);
+    color: var(--text);
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ==============================
+   MESSAGE AREA
+============================== */
+
+.roulette-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 340px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green) transparent;
+}
+
+/* MESSAGE BUBBLES */
+
+.roulette-message {
+    width: fit-content;
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.roulette-message.received {
+    align-self: flex-start;
+    background: var(--incoming);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+}
+
+.roulette-message.sent {
+    align-self: flex-end;
+    background: var(--green-dark);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.roulette-message-time {
+    display: block;
+    margin-top: 4px;
+    font-size: 9px;
+    opacity: 0.75;
+}
+
+.roulette-message.system {
+    align-self: center;
+    background: transparent;
+    color: var(--green-dark);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ==============================
+   MESSAGE COMPOSER
+============================== */
+
+#rouletteMessageForm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+#rouletteMessageInput {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 12px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+#rouletteMessageInput:focus {
+    border-color: var(--green);
+}
+
+#sendRouletteMessage {
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==============================
+   REPORT DIALOG
+============================== */
+
+#rouletteReportDialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    background: var(--cream);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: left;
+}
+
+#rouletteReportDialog::backdrop {
+    background: rgba(20, 30, 24, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+#rouletteReportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#rouletteReportForm h2 {
+    font-size: 20px;
+}
+
+#rouletteReportForm p,
+#rouletteReportForm label {
+    font-size: 12px;
+}
+
+#reportReason,
+#reportDetails {
+    width: 100%;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+}
+
+#reportDetails {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#rouletteReportForm button[type="submit"] {
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+#cancelReport {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+}
+
+/* ==============================
+   DARK MODE
+============================== */
+
+body.dark-mode,
+html.dark-mode body,
+body[data-theme="dark"],
+html[data-theme="dark"] body {
+    --forest: #303633;
+    --cream: #3B443F;
+    --card: #303633;
+    --text: #F4E9D6;
+    --border: #4B5650;
+    --green: #789B7D;
+    --green-dark: #A5C4A5;
+    --incoming: #4B5650;
+    --danger: #E4A0A0;
+}
+
+:is(.dark-mode, [data-theme="dark"]) #spinButton,
+:is(.dark-mode, [data-theme="dark"]) #sendRouletteMessage,
+:is(.dark-mode, [data-theme="dark"]) #revealProfile,
+:is(.dark-mode, [data-theme="dark"]) .roulette-message.sent {
+    background: #65866B;
+    color: white;
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        margin: 8px;
+        padding: 12px 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .roulette-container {
+        width: calc(100% - 16px);
+        margin: 15px auto;
+        padding: 18px;
+    }
+
+    .roulette-container:has(#rouletteChat:not([hidden])) {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .wheel-container {
+        max-width: 240px;
+    }
+
+    .wheel span {
+        font-size: 22px;
+    }
+
+    .roulette-messages {
+        height: clamp(220px, 42dvh, 340px);
+        padding: 10px;
+    }
+
+    .roulette-chat-actions {
+        gap: 5px;
+    }
+
+    .roulette-chat-actions button {
+        flex: 1;
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .roulette-message {
+        max-width: 88%;
+        font-size: 12px;
+    }
+
+    #rouletteMessageInput {
+        font-size: 16px;
+    }
+
+    #sendRouletteMessage {
+        padding: 12px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
+
     .wheel {
         transition: none;
     }
+
 }

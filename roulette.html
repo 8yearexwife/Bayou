@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Roulette | bayou</title>
 
@@ -11,80 +13,258 @@
 
 <body>
 
+    <!-- TOP NAVIGATION -->
+
     <header class="topbar">
-        <a href="friends.html" class="logo">bayou 🐊</a>
-        <a href="friends.html" class="back-link">Back to Friends</a>
+
+        <a href="friends.html" class="logo">
+            bayou 🐊
+        </a>
+
+        <a href="friends.html" class="back-link">
+            Back to Friends
+        </a>
+
     </header>
+
 
     <main class="roulette-container">
 
-        <h1>roulette.</h1>
-        <p class="subtitle">A little spin. A new connection.</p>
+        <!-- MATCHMAKING SCREEN -->
 
-        <div class="wheel-container">
+        <section id="rouletteLobby">
 
-            <div class="wheel-pointer"></div>
+            <h1>roulette.</h1>
 
-            <div class="wheel" id="rouletteWheel">
+            <p class="subtitle">
+                A little spin. A new connection.
+            </p>
 
-                <span>💬</span>
-                <span>🍀</span>
-                <span>🌿</span>
-                <span>✨</span>
-                <span>🐊</span>
-                <span>♡</span>
+            <div class="wheel-container">
+
+                <div class="wheel-pointer"></div>
+
+                <div class="wheel" id="rouletteWheel">
+
+                    <span>💬</span>
+                    <span>🍀</span>
+                    <span>🌿</span>
+                    <span>✨</span>
+                    <span>🐊</span>
+                    <span>♡</span>
+
+                </div>
+
+                <div class="wheel-center">🐊</div>
 
             </div>
 
-            <div class="wheel-center">🐊</div>
+            <h2>Meet someone new.</h2>
 
-        </div>
+            <p id="rouletteStatus" role="status">
+                One spin could start a new friendship.
+            </p>
 
-        <h2>Meet someone new.</h2>
+            <button id="spinButton" type="button">
+                Spin the wheel
+            </button>
 
-        <p id="rouletteStatus" role="status">
-            One spin could start a new friendship.
-        </p>
+            <button id="cancelSearch" type="button" hidden>
+                Cancel search
+            </button>
 
-        <button id="spinButton" type="button">
-            Spin the wheel
-        </button>
+            <p class="roulette-note">
+                Anonymous · Text only · Opt-in
+            </p>
 
-        <p class="roulette-note">
-            Anonymous · Text only · Opt-in
-        </p>
+            <div class="roulette-safety">
+
+                <p>
+                    Be respectful. Keep personal information
+                    private. You can leave a conversation
+                    at any time.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANONYMOUS CHAT SCREEN -->
+
+        <section id="rouletteChat" hidden>
+
+            <div class="roulette-chat-header">
+
+                <div class="anonymous-avatar">
+                    ?
+                </div>
+
+                <div class="anonymous-info">
+
+                    <h2 id="anonymousName">
+                        Anonymous
+                    </h2>
+
+                    <p id="connectionStatus" role="status">
+                        Connecting...
+                    </p>
+
+                </div>
+
+                <button id="leaveChat" type="button">
+                    Leave
+                </button>
+
+            </div>
+
+
+            <!-- SAFETY CONTROLS -->
+
+            <div class="roulette-chat-actions">
+
+                <button id="revealProfile" type="button">
+                    Reveal Profile
+                </button>
+
+                <button id="skipMatch" type="button">
+                    Skip
+                </button>
+
+                <button id="blockMatch" type="button">
+                    Block
+                </button>
+
+                <button id="reportMatch" type="button">
+                    Report
+                </button>
+
+            </div>
+
+
+            <!-- SYSTEM MESSAGE -->
+
+            <div id="rouletteSystemMessage" role="status">
+
+                Your identity is private until both
+                participants agree to reveal their profiles.
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+
+            <div
+                id="rouletteMessages"
+                class="roulette-messages"
+                role="log"
+                aria-live="polite"
+            ></div>
+
+
+            <!-- MESSAGE COMPOSER -->
+
+            <form id="rouletteMessageForm">
+
+                <input
+                    type="text"
+                    id="rouletteMessageInput"
+                    placeholder="Say something..."
+                    maxlength="1000"
+                    aria-label="Message"
+                    autocomplete="off"
+                    disabled
+                >
+
+                <button
+                    id="sendRouletteMessage"
+                    type="submit"
+                    disabled
+                >
+                    Send
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- REPORT DIALOG -->
+
+        <dialog id="rouletteReportDialog">
+
+            <form id="rouletteReportForm">
+
+                <h2>Report conversation</h2>
+
+                <p>
+                    Why are you reporting this participant?
+                </p>
+
+                <label for="reportReason">
+                    Reason
+                </label>
+
+                <select id="reportReason" required>
+
+                    <option value="">
+                        Select a reason
+                    </option>
+
+                    <option value="harassment">
+                        Harassment or bullying
+                    </option>
+
+                    <option value="sexual_content">
+                        Inappropriate sexual content
+                    </option>
+
+                    <option value="threats">
+                        Threats or violence
+                    </option>
+
+                    <option value="spam">
+                        Spam or scams
+                    </option>
+
+                    <option value="minor_safety">
+                        Minor safety concern
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+                <textarea
+                    id="reportDetails"
+                    placeholder="Additional details (optional)"
+                    aria-label="Additional report details"
+                    maxlength="1000"
+                ></textarea>
+
+                <button type="submit">
+                    Submit Report
+                </button>
+
+                <button id="cancelReport" type="button">
+                    Cancel
+                </button>
+
+            </form>
+
+        </dialog>
 
     </main>
 
-    <script>
-        const wheel = document.getElementById("rouletteWheel");
-        const spinButton = document.getElementById("spinButton");
-        const status = document.getElementById("rouletteStatus");
 
-        let rotation = 0;
+    <!-- JAVASCRIPT -->
 
-        spinButton.addEventListener("click", () => {
-
-            spinButton.disabled = true;
-
-            status.textContent = "Spinning...";
-
-            rotation += 1800 + Math.floor(Math.random() * 360);
-
-            wheel.style.transform = `rotate(${rotation}deg)`;
-
-            setTimeout(() => {
-
-                status.textContent =
-                    "Spin complete! Matchmaking coming soon.";
-
-                spinButton.textContent = "Spin again";
-                spinButton.disabled = false;
-
-            }, 3000);
-
-        });
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="roulette.js"></script>
+<script src="theme.js"></script>
 
 </body>
 </html>

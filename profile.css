@@ -711,3 +711,457 @@ button:disabled {
 #profileConnections[hidden] {
     display: none;
 }
+
+/* ==============================
+   PROFILE NAVIGATION TABS
+============================== */
+
+.profile-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    margin: 15px 0 20px;
+    border-bottom: 1px solid rgba(120, 155, 125, 0.25);
+}
+
+.profile-tab {
+    background: transparent;
+    border: none;
+    border-radius: 25px;
+    padding: 9px 24px;
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.profile-tab:hover {
+    background: rgba(120, 155, 125, 0.15);
+}
+
+.profile-tab.active {
+    background: #789B7D;
+    color: #FFFFFF;
+}
+
+/* PROFILE CONTENT PANELS */
+
+.profile-panel {
+    width: 100%;
+    animation: profileFade 0.2s ease;
+}
+
+.profile-panel[hidden] {
+    display: none !important;
+}
+
+.profile-panel h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.about-content {
+    padding: 20px;
+    border: 1px solid rgba(120, 155, 125, 0.25);
+    border-radius: 12px;
+}
+
+.about-content h3 {
+    margin-bottom: 10px;
+}
+
+.about-content p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* PANEL TRANSITION */
+
+@keyframes profileFade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .profile-tabs {
+        gap: 4px;
+        padding: 12px 0;
+    }
+
+    .profile-tab {
+        flex: 1;
+        padding: 9px 5px;
+        font-size: 12px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-panel {
+        animation: none;
+    }
+
+    .profile-tab {
+        transition: none;
+    }
+
+}
+
+/* ==============================
+   PROFILE POSTS
+============================== */
+
+#profilePosts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px;
+}
+
+.profile-post-card {
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(120, 155, 125, 0.08);
+    border: 1px solid rgba(120, 155, 125, 0.25);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.profile-post-author {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.profile-post-author img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-post-content {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.profile-post-media {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.profile-post-date {
+    display: block;
+    font-size: 11px;
+    opacity: 0.65;
+    margin-top: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #profilePosts {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ==============================
+   BAYOU MUSIC PLAYER
+============================== */
+
+.music-player {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid rgba(120, 155, 125, 0.25);
+    border-radius: 16px;
+    background: rgba(120, 155, 125, 0.06);
+}
+
+/* MUSIC HEADER */
+
+.music-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.music-header h2 {
+    color: #789B7D;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#minimizeMusic {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(120, 155, 125, 0.15);
+    color: inherit;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* PLAYLIST INFORMATION */
+
+.playlist-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.playlist-cover {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background: #789B7D;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 48px;
+}
+
+.playlist-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.playlist-details h3 {
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.playlist-details p {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+#addMusicButton {
+    background: #65866B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#addMusicButton:hover {
+    background: #56745C;
+}
+
+/* TRACK LIST */
+
+.music-track-list {
+    min-height: 70px;
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid rgba(120, 155, 125, 0.25);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 18px;
+}
+
+.music-track-list > p {
+    text-align: center;
+    padding: 16px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.music-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.music-track:hover {
+    background: rgba(120, 155, 125, 0.15);
+}
+
+.music-track.active {
+    background: #789B7D;
+    color: #FFFFFF;
+}
+
+/* PLAYBACK CONTROLS */
+
+.music-controls {
+    background: #303633;
+    color: #F4E9D6;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.now-playing {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+#currentTrackName {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.playback-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+.playback-buttons button {
+    background: transparent;
+    color: #F4E9D6;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.playback-buttons button:hover {
+    color: #A5C4A5;
+}
+
+.playback-buttons button.active {
+    background: #4B5650;
+    border-radius: 8px;
+    color: #A5C4A5;
+}
+
+#playPauseMusic {
+    width: 48px;
+    height: 48px;
+    background: #789B7D;
+    color: #FFFFFF;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+/* PROGRESS BAR */
+
+#musicProgress {
+    display: block;
+    width: 100%;
+    accent-color: #A5C4A5;
+    cursor: pointer;
+}
+
+.music-time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+/* VOLUME */
+
+.music-volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#musicVolume {
+    flex: 1;
+    min-width: 0;
+    accent-color: #A5C4A5;
+    cursor: pointer;
+}
+
+/* MINIMIZED PLAYER */
+
+#musicExpanded[hidden] {
+    display: none !important;
+}
+
+.music-player.minimized {
+    padding: 12px;
+}
+
+.music-player.minimized .music-header {
+    margin-bottom: 10px;
+}
+
+.music-player.minimized .music-volume {
+    display: none;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .music-player {
+        padding: 12px;
+    }
+
+    .playlist-cover {
+        width: 75px;
+        height: 75px;
+        font-size: 35px;
+    }
+
+    .playlist-info {
+        gap: 12px;
+    }
+
+    .playback-buttons {
+        gap: 8px;
+    }
+
+    .music-header h2 {
+        font-size: 20px;
+    }
+
+    .music-controls {
+        padding: 12px;
+    }
+
+}

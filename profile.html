@@ -155,9 +155,219 @@
 
         <!-- PORTFOLIO -->
        <!-- PORTFOLIO -->
+</section>
 
-<section class="portfolio-section">
+<!-- PROFILE NAVIGATION -->
+<nav class="profile-tabs" aria-label="Profile sections">
 
+    <button
+        class="profile-tab active"
+        data-tab="posts"
+        type="button"
+    >
+        Posts
+    </button>
+
+    <button
+        class="profile-tab"
+        data-tab="playlists"
+        type="button"
+    >
+        Playlists
+    </button>
+
+    <button
+        class="profile-tab"
+        data-tab="portfolio"
+        type="button"
+    >
+        Portfolio
+    </button>
+
+    <button
+        class="profile-tab"
+        data-tab="about"
+        type="button"
+    >
+        About
+    </button>
+
+</nav>
+
+<!-- POSTS TAB -->
+<section id="posts" class="profile-panel active">
+
+    <h2>Posts</h2>
+
+    <div id="profilePosts">
+        <p>No posts yet.</p>
+    </div>
+
+</section>
+
+<!-- PLAYLISTS TAB -->
+<!-- BAYOU MUSIC -->
+<section id="playlists" class="profile-panel" hidden>
+
+    <div id="profilePlaylists">
+
+        <div class="music-player" id="musicPlayer">
+
+            <!-- MUSIC HEADER -->
+            <div class="music-header">
+
+                <h2>bayou music ♫</h2>
+
+                <button
+                    id="minimizeMusic"
+                    type="button"
+                    aria-label="Minimize music player"
+                    aria-expanded="true"
+                >−</button>
+
+            </div>
+
+            <!-- EXPANDABLE CONTENT -->
+            <div id="musicExpanded">
+
+                <div class="playlist-info">
+
+                    <div class="playlist-cover">
+                        ♫
+                    </div>
+
+                    <div class="playlist-details">
+
+                        <h3 id="playlistName">My Playlist</h3>
+
+                        <p id="trackCount">0 tracks</p>
+
+                        <button
+                            id="addMusicButton"
+                            type="button"
+                        >
+                            + Add Music
+                        </button>
+
+                        <input
+                            id="musicFileInput"
+                            type="file"
+                            accept=".mp3,audio/mpeg"
+                            multiple
+                            hidden
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- TRACK LIST -->
+                <div id="musicTrackList" class="music-track-list">
+
+                    <p>Your playlist is empty.</p>
+
+                </div>
+
+            </div>
+
+            <!-- PLAYBACK CONTROLS -->
+            <div class="music-controls">
+
+                <div class="now-playing">
+
+                    <p id="currentTrackName">
+                        No track selected
+                    </p>
+
+                </div>
+
+                <div class="playback-buttons">
+
+                    <button
+                        id="shuffleMusic"
+                        type="button"
+                        aria-label="Shuffle"
+                    >🔀</button>
+
+                    <button
+                        id="previousTrack"
+                        type="button"
+                        aria-label="Previous track"
+                    >⏮</button>
+
+                    <button
+                        id="playPauseMusic"
+                        type="button"
+                        aria-label="Play"
+                    >▶</button>
+
+                    <button
+                        id="nextTrack"
+                        type="button"
+                        aria-label="Next track"
+                    >⏭</button>
+
+                    <button
+                        id="repeatMusic"
+                        type="button"
+                        aria-label="Repeat"
+                    >🔁</button>
+
+                </div>
+
+                <!-- PROGRESS BAR -->
+                <input
+                    id="musicProgress"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    aria-label="Playback progress"
+                >
+
+                <div class="music-time">
+
+                    <span id="currentMusicTime">0:00</span>
+
+                    <span id="totalMusicTime">0:00</span>
+
+                </div>
+
+                <!-- VOLUME -->
+                <div class="music-volume">
+
+                    <span>🔊</span>
+
+                    <input
+                        id="musicVolume"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.7"
+                        aria-label="Volume"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- AUDIO ENGINE -->
+            <audio id="bayouAudio" preload="metadata"></audio>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PORTFOLIO TAB -->
+
+<section
+    id="portfolio"
+    class="portfolio-section profile-panel"
+    hidden
+>
     <div class="portfolio-heading">
 
         <div class="portfolio-title">
@@ -207,6 +417,23 @@
 
 </section>
 
+<!-- ABOUT TAB -->
+<section id="about" class="profile-panel" hidden>
+
+    <h2>About</h2>
+
+    <div class="about-content">
+
+        <h3>Biography</h3>
+
+        <p id="aboutBio">Loading biography...</p>
+
+    </div>
+
+</section>
+
+</main>
+
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
         <a href="chat.html">Chats</a>
@@ -220,6 +447,7 @@
     <script src="supabase.js"></script>
     <script src="profile.js"></script>
     <script src="theme.js"></script>
+    <script src="music.js"></script>
 
 </body>
 </html>
