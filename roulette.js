@@ -3,7 +3,6 @@
 ============================== */
 
 const client = window.supabaseClient;
-
 const $ = id => document.getElementById(id);
 
 const wheel = $("rouletteWheel");
@@ -148,7 +147,7 @@ async function findMatch() {
             resetSearch();
 
             rouletteStatus.textContent =
-                "Roulette is currently limited to approved beta testers.";
+                "Unable to start matchmaking.";
 
         } else {
 
@@ -211,8 +210,6 @@ async function cancelMatchmaking() {
     resetSearch();
 
     try {
-
-        // Wait for any outstanding matchmaking request.
 
         while (searchBusy) {
 
@@ -624,8 +621,8 @@ function conversationEnded() {
     systemMessage.textContent =
         "This conversation has ended.";
 
-    // Retain session ID so reporting and blocking
-    // remain available after disconnection.
+    // Keep reporting and blocking available
+    // after the conversation ends.
 
 }
 
@@ -867,4 +864,3 @@ $("rouletteReportForm").addEventListener(
 ============================== */
 
 initializeRoulette();
-
