@@ -1,0 +1,52 @@
+/* Decorative artwork sits above the page background and below all content. */
+
+body.bayou-backdrop-enabled { isolation: isolate; }
+
+.bayou-backdrop {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    --bayou-gutter-left: 0px;
+    --bayou-gutter-right: 0px;
+    --bayou-art-opacity: 0.65;
+}
+
+:root[data-theme="dark"] .bayou-backdrop {
+    --bayou-art-opacity: 0.76;
+}
+
+.bayou-backdrop-edge {
+    position: absolute;
+    display: block;
+    top: 0;
+    bottom: 0;
+    background-image: url("assets/bayou-cypress.webp");
+    background-position: left 56%;
+    background-size: auto max(100%, 540px);
+    background-repeat: no-repeat;
+    opacity: var(--bayou-art-opacity);
+    -webkit-mask-image: linear-gradient(to right, #000 42%, #000b 72%, transparent);
+    mask-image: linear-gradient(to right, #000 42%, #000b 72%, transparent);
+}
+
+.bayou-backdrop-left {
+    left: 0;
+    width: var(--bayou-gutter-left);
+}
+
+.bayou-backdrop-right {
+    right: 0;
+    width: var(--bayou-gutter-right);
+    transform: scaleX(-1);
+    background-position: left 72%;
+    background-size: auto max(110%, 575px);
+}
+
+.bayou-backdrop-narrow .bayou-backdrop-edge { opacity: 0.4; }
+
+@media (forced-colors: active), print {
+    .bayou-backdrop { display: none; }
+}
