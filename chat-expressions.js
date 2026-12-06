@@ -15,7 +15,7 @@ window.bayouChatExpressions = (() => {
 
     function createImage(name, className, description) {
         const image = document.createElement("img");
-        image.src = "assets/bayou-expressions/" + name + ".png";
+        image.src = "/assets/bayou-expressions/" + name + ".png";
         image.className = "bayou-expression-image " + className;
         image.width = 30;
         image.height = 30;
