@@ -20,53 +20,361 @@ const STORAGE_BUCKET = "portfolio";
 
 
 /* =========================
+   POST LINKS AND EMBEDS
+========================= */
+
+const bayouPostFeatures = (() => {
+    const YOUTUBE_HOSTS = new Set([
+        "youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com",
+        "youtube-nocookie.com", "www.youtube-nocookie.com"
+    ]);
+
+    function createExternalPostLink(url) {
+        const link = document.createElement("a");
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        return link;
+    }
+
+    function trimPostLink(value) {
+        const trailing = /[.,!?;:…]+$/u;
+        const opening = { ")": "(", "]": "[", "}": "{" };
+        value = value.replace(trailing, "");
+
+        while (Object.hasOwn(opening, value.at(-1))) {
+            const closing = value.at(-1);
+            const matches = [...value].reduce((balance, character) => {
+                if (character === opening[closing]) return balance + 1;
+                if (character === closing) return balance - 1;
+                return balance;
+            }, 0);
+            if (matches >= 0) break;
+            value = value.slice(0, -1).replace(trailing, "");
+        }
+
+        return value;
+    }
+
+    function appendPostText(caption, content) {
+        const previews = new Map();
+        const pattern = /(?:https?:\/\/|www\.)[^\s<>"'“”‘’]+/giu;
+        let offset = 0;
+
+        for (const match of content.matchAll(pattern)) {
+            if (/[\p{L}\p{N}@:/.\x2d_]/u.test(content.charAt(match.index - 1))) continue;
+
+            const text = trimPostLink(match[0]);
+            const input = /^www\./i.test(text) ? "https://" + text : text;
+            let url;
+            try {
+                url = new URL(input);
+            } catch {
+                continue;
+            }
+
+            if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) continue;
+
+            const link = createExternalPostLink(url);
+            link.className = "post-inline-link";
+            link.textContent = text;
+            caption.append(content.slice(offset, match.index), link);
+            offset = match.index + text.length;
+            previews.set(url.href, url);
+        }
+
+        caption.append(content.slice(offset));
+        return previews.values();
+    }
+
+    function getYouTubeVideoId(url) {
+        const [, route, id] = url.pathname.split("/");
+        let videoId;
+        if (url.hostname === "youtu.be") {
+            videoId = route;
+        } else if (YOUTUBE_HOSTS.has(url.hostname)) {
+            if (route === "watch") videoId = url.searchParams.get("v");
+            if (["shorts", "live", "embed"].includes(route)) videoId = id;
+        }
+        return /^[A-Za-z0-9_-]{11}$/.test(videoId ?? "") ? videoId : null;
+    }
+
+    function createYouTubePreview(videoId) {
+        const play = document.createElement("button");
+        play.type = "button";
+        play.className = "post-embed-play";
+        play.textContent = "▶ Play YouTube video";
+
+        const thumbnail = document.createElement("img");
+        thumbnail.alt = "";
+        thumbnail.loading = "lazy";
+        thumbnail.referrerPolicy = "no-referrer";
+        thumbnail.src = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+        thumbnail.addEventListener("error", () => thumbnail.remove(), { once: true });
+        play.prepend(thumbnail);
+
+        play.addEventListener("click", () => {
+            const frame = document.createElement("iframe");
+            frame.className = "post-embed-frame";
+            frame.title = "YouTube video player";
+            frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            frame.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&playsinline=1";
+            frame.restorePreview = () => frame.replaceWith(play);
+            play.replaceWith(frame);
+            frame.focus();
+        });
+        return play;
+    }
+
+    function createPostLinkPreview(url) {
+        const preview = document.createElement("div");
+        preview.className = "post-link-preview";
+        const destination = createExternalPostLink(url);
+        destination.className = "post-link-destination";
+
+        const hostname = document.createElement("strong");
+        hostname.textContent = url.hostname;
+        const address = document.createElement("span");
+        address.textContent = url.href;
+        destination.append(hostname, address);
+
+        const videoId = getYouTubeVideoId(url);
+        const canEmbedMedia = url.protocol === "https:" && /\.[a-z][a-z0-9-]*$/i.test(url.hostname);
+        if (videoId) {
+            preview.append(createYouTubePreview(videoId));
+            destination.setAttribute("aria-label", "Open video on YouTube");
+        } else if (canEmbedMedia && /\.(?:apng|avif|gif|jpe?g|png|webp)$/i.test(url.pathname)) {
+            const image = document.createElement("img");
+            image.className = "post-embed-image";
+            image.alt = "Preview of the linked image";
+            image.loading = "lazy";
+            image.referrerPolicy = "no-referrer";
+            image.src = url.href;
+            image.addEventListener("error", () => image.remove(), { once: true });
+            preview.append(image);
+        } else if (canEmbedMedia && /\.(?:mp4|webm)$/i.test(url.pathname)) {
+            const media = document.createElement("video");
+            media.className = "post-embed-video";
+            media.controls = true;
+            media.playsInline = true;
+            media.preload = "none";
+            media.src = url.href;
+            media.setAttribute("aria-label", "Video shared in this post");
+            media.addEventListener("error", () => media.remove(), { once: true });
+            preview.append(media);
+        }
+
+        preview.append(destination);
+        return preview;
+    }
+
+    /* =========================
+       POST DETAILS
+    ========================= */
+
+    let postDialog;
+    let activePost;
+
+    function restoreFeedPost() {
+        if (!activePost) return;
+        const { card, placeholder } = activePost;
+        card.querySelectorAll(".post-embed-frame").forEach(frame => frame.restorePreview());
+        card.querySelectorAll("video").forEach(video => video.pause());
+        if (placeholder.isConnected) {
+            placeholder.replaceWith(card);
+        } else {
+            card.remove();
+        }
+        activePost = null;
+    }
+
+    function dismissPostDialog() {
+        if (!activePost) return;
+        const { card, trigger } = activePost;
+        restoreFeedPost();
+        postDialog.close();
+        const restoredTrigger = trigger?.isConnected
+            ? trigger
+            : document.getElementById(card.id)?.querySelector(".post-open-link");
+        restoredTrigger?.focus({ preventScroll: true });
+
+        if (location.hash !== "#" + card.id) return;
+        if (history.state?.bayouPost === card.id) {
+            history.back();
+        } else {
+            const url = new URL(location.href);
+            url.hash = "";
+            history.replaceState(history.state, "", url);
+        }
+    }
+
+    function createPostDialog() {
+        const dialog = document.createElement("dialog");
+        dialog.className = "bayou-post-dialog";
+        dialog.setAttribute("aria-labelledby", "bayou-post-dialog-title");
+        const header = document.createElement("header");
+        const title = document.createElement("h2");
+        title.id = "bayou-post-dialog-title";
+        title.textContent = "Post";
+
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "bayou-post-close";
+        close.setAttribute("aria-label", "Close post");
+        close.textContent = "×";
+        close.autofocus = true;
+        close.addEventListener("click", dismissPostDialog);
+
+        const content = document.createElement("div");
+        content.className = "bayou-post-dialog-content";
+
+        header.append(title, close);
+        dialog.append(header, content);
+        dialog.addEventListener("cancel", event => {
+            event.preventDefault();
+            dismissPostDialog();
+        });
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) dismissPostDialog();
+        });
+
+        document.body.append(dialog);
+        return dialog;
+    }
+
+    function displayPostFromLocation(trigger) {
+        const id = location.hash.slice(1);
+        if (activePost?.card.id === id) return;
+        const previousTrigger = activePost?.trigger;
+        restoreFeedPost();
+
+        const card = id.startsWith("post-") ? document.getElementById(id) : null;
+        if (!card || !masonryGrid?.contains(card)) {
+            if (postDialog?.open) postDialog.close();
+            previousTrigger?.focus({ preventScroll: true });
+            return;
+        }
+
+        postDialog ??= createPostDialog();
+        const placeholder = document.createElement("div");
+        placeholder.className = "post-card-placeholder";
+        placeholder.setAttribute("aria-hidden", "true");
+        placeholder.style.height = card.getBoundingClientRect().height + "px";
+        card.before(placeholder);
+        activePost = { card, placeholder, trigger };
+        postDialog.querySelector(".bayou-post-dialog-content").replaceChildren(card);
+        if (!postDialog.open) postDialog.showModal();
+    }
+
+    function enableOpenPost(card, actions) {
+        const open = document.createElement("a");
+        open.className = "post-open-link";
+        open.href = "#" + card.id;
+        open.textContent = "Open post";
+        actions.append(open);
+
+        card.addEventListener("click", event => {
+            if (!masonryGrid.contains(card) || event.defaultPrevented || event.button !== 0) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const control = event.target.closest("a, button, input, video, iframe");
+            if (control && control !== open) return;
+            if (!control && window.getSelection()?.type === "Range") return;
+
+            event.preventDefault();
+            history.pushState({ ...history.state, bayouPost: card.id }, "", open.href);
+            displayPostFromLocation(open);
+        });
+    }
+
+    function enhancePost(card, caption, actions, content) {
+        enableOpenPost(card, actions);
+        if (!caption) return;
+
+        // Build the enhanced caption separately, so the plain caption remains if it fails.
+        const richCaption = caption.cloneNode(false);
+        const links = appendPostText(richCaption, content);
+        const previews = document.createDocumentFragment();
+        for (const url of links) {
+            previews.append(createPostLinkPreview(url));
+        }
+        caption.replaceWith(richCaption, previews);
+    }
+
+    window.addEventListener("hashchange", () => displayPostFromLocation());
+    window.addEventListener("popstate", () => displayPostFromLocation());
+
+    return { enhancePost, displayPostFromLocation };
+})();
+
+
+/* =========================
    LOAD POSTS
 ========================= */
 
 async function loadPosts() {
+    if (!masonryGrid) return;
 
-    if (!db || !masonryGrid) {
-        console.error("Supabase or dashboard feed not found.");
+    if (!db) {
+        masonryGrid.textContent = "Bayou could not connect. Reload the page to try again.";
+        console.error("Bayou’s Supabase client did not load.");
         return;
     }
 
-    masonryGrid.innerHTML = "<p>Loading posts...</p>";
+    masonryGrid.textContent = "Loading posts...";
 
-    const { data: posts, error } = await db
-        .from("posts")
-        .select(`
-            id,
-            user_id,
-            content,
-            media_url,
-            media_type,
-            created_at,
-            profiles (
-                username,
-                avatar_url
-            )
-        `)
-        .order("created_at", { ascending: false });
+    try {
+        const { data: posts, error } = await db
+            .from("posts")
+            .select(`
+                id,
+                user_id,
+                content,
+                media_url,
+                media_type,
+                created_at,
+                profiles (
+                    username,
+                    avatar_url
+                )
+            `)
+            .order("created_at", { ascending: false });
 
-    if (error) {
+        if (error) throw error;
+
+        if (posts?.length) {
+            renderFeedPosts(posts);
+        } else {
+            await showEmptyFeed();
+        }
+    } catch (error) {
         console.error("Error loading posts:", error);
-        masonryGrid.textContent = "Could not load posts.";
-        return;
+        masonryGrid.textContent = "Could not load posts. Reload the page to try again.";
     }
+}
 
-    masonryGrid.innerHTML = "";
+async function showEmptyFeed() {
+    masonryGrid.textContent = "No posts yet. Be the first to share!";
 
-    if (!posts || posts.length === 0) {
-        masonryGrid.textContent =
-            "No posts yet. Be the first to share!";
-        return;
-    }
+    const { data, error } = await db.auth.getSession();
+    if (error) throw error;
+    if (data.session) return;
 
-    posts.forEach(post => {
+    const signIn = document.createElement("a");
+    signIn.href = "index.html";
+    signIn.textContent = "Sign in to Bayou";
+    masonryGrid.replaceChildren("No posts are visible in this session. ", signIn, ".");
+}
 
-       const card = document.createElement("article");
-card.className = "post-card";
-card.id = "post-" + post.id;
+function renderFeedPosts(posts) {
+    const cards = document.createDocumentFragment();
+
+    for (const post of posts) {
+
+        const card = document.createElement("article");
+        card.className = "post-card";
+        card.id = "post-" + post.id;
 
         // IMAGE OR GIF
         if (post.media_url && post.media_type !== "text") {
@@ -81,13 +389,11 @@ card.id = "post-" + post.id;
         }
 
         // POST TEXT
+        let caption = null;
         if (post.content) {
-
-            const caption = document.createElement("p");
-
+            caption = document.createElement("p");
             caption.className = "post-caption";
             caption.textContent = post.content;
-
             card.appendChild(caption);
         }
 
@@ -122,28 +428,19 @@ card.id = "post-" + post.id;
 
         author.appendChild(username);
         card.appendChild(author);
-        card.appendChild(createLikeButton(post.id));
+        const actions = createLikeButton(post.id);
+        card.appendChild(actions);
+        cards.appendChild(card);
 
-               masonryGrid.appendChild(card);
-    });
-
-    if (window.location.hash.startsWith("#post-")) {
-
-        const target = document.getElementById(
-            window.location.hash.slice(1)
-        );
-
-        if (target) {
-
-            target.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-
+        try {
+            bayouPostFeatures.enhancePost(card, caption, actions, post.content);
+        } catch (error) {
+            console.warn("Post display options could not load:", error);
         }
-
     }
 
+    masonryGrid.replaceChildren(cards);
+    bayouPostFeatures.displayPostFromLocation();
 }
 
 /* =========================

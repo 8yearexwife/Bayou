@@ -1,0 +1,185 @@
+/* Bayou's retro emote and sticker picker */
+
+.message-composer { position: relative; }
+
+.bayou-expression-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 4px;
+    border: 1px solid #d2dac9;
+    border-radius: 9px;
+    color: var(--dark);
+    background: #fbfaf3;
+}
+
+.bayou-expression-toggle:hover,
+.bayou-expression-toggle[aria-expanded="true"] {
+    background: #e3ecdc;
+    border-color: #aabca4;
+}
+
+.bayou-expression-toggle img,
+.bayou-expression-image { image-rendering: pixelated; }
+
+.bayou-expression-toggle:focus-visible,
+.bayou-expression-picker button:focus-visible {
+    outline: 2px solid #466a4e;
+    outline-offset: 2px;
+}
+
+.bayou-expression-picker {
+    position: absolute;
+    z-index: 10;
+    inset-inline-start: 16px;
+    bottom: calc(100% - 5px);
+    width: min(314px, calc(100% - 32px));
+    max-height: min(310px, 53dvh);
+    overflow: auto;
+    padding: 10px;
+    border: 1px solid #a7b6a1;
+    border-radius: 13px;
+    background: #fffdf6;
+    box-shadow: 0 7px 25px #223c2540;
+}
+
+.bayou-expression-picker[hidden] { display: none; }
+
+.bayou-expression-modes {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #e9eddf;
+}
+
+.bayou-expression-modes button {
+    flex: 1;
+    min-height: 40px;
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #314635;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.bayou-expression-modes button[aria-pressed="true"] {
+    background: #fffdf6;
+    box-shadow: 0 1px 3px #223c2525;
+}
+
+.bayou-expression-hint {
+    margin: 9px 2px 7px;
+    color: #516357;
+    font-size: 12px;
+}
+
+.bayou-expression-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.bayou-expression-option {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 49px;
+    padding: 5px 2px;
+    border: 1px solid #dfe4d6;
+    border-radius: 7px;
+    background: #f8f8f0;
+    color: #374c3b;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: center;
+}
+
+.bayou-expression-option:hover,
+.bayou-expression-option:focus-visible { background: #edf4e6; }
+.bayou-expression-grid[aria-busy="true"] { cursor: wait; }
+.bayou-expression-grid[aria-busy="true"] button { cursor: wait; }
+
+.bayou-picker-icon { width: 21px; height: 21px; }
+[data-mode="stickers"] .bayou-picker-icon { width: 35px; height: 35px; }
+.bayou-inline-emote {
+    display: inline-block;
+    width: 21px;
+    height: 21px;
+    vertical-align: -5px;
+}
+
+.message-text.bayou-sticker-message {
+    align-self: flex-start;
+    min-height: 56px;
+    padding: 0;
+    background: transparent;
+}
+
+.own-message .message-text.bayou-sticker-message {
+    align-self: flex-end;
+    background: transparent;
+}
+
+.bayou-sticker {
+    display: block;
+    width: 54px;
+    height: 54px;
+}
+
+.bayou-expression-image {
+    --sprite-motion: bayou-pop;
+    --sprite-lift: -2px;
+    transform-origin: center 88%;
+}
+
+.bayou-sticker { --sprite-lift: -4px; }
+[data-expression="heart"], [data-expression="sleepy"] { --sprite-motion: bayou-pulse; }
+[data-expression="grumpy"], [data-expression="cry"] { --sprite-motion: bayou-shake; }
+[data-expression="wave"], [data-expression="cool"] { --sprite-motion: bayou-wiggle; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .bayou-sticker,
+    .bayou-inline-emote {
+        animation: var(--sprite-motion) 950ms steps(1, end) 3;
+    }
+    .bayou-expression-option:is(:hover, :focus-visible) .bayou-expression-image {
+        animation: var(--sprite-motion) 950ms steps(1, end) infinite;
+    }
+}
+
+@keyframes bayou-pop {
+    0%, 64%, 100% { transform: none; }
+    12%, 48% { transform: translateY(var(--sprite-lift)); }
+    24%, 58% { transform: scale(1.1, 0.9); }
+}
+@keyframes bayou-pulse {
+    0%, 60%, 100% { transform: none; }
+    25%, 45% { transform: translateY(-1px) scale(1.09); }
+}
+@keyframes bayou-shake {
+    0%, 42%, 100% { transform: none; }
+    10%, 27% { transform: translateX(2px); }
+    19%, 35% { transform: translateX(-2px); }
+}
+@keyframes bayou-wiggle {
+    0%, 58%, 100% { transform: none; }
+    14%, 42% { transform: rotate(-8deg); }
+    28% { transform: rotate(8deg); }
+}
+
+@media (max-width: 420px) {
+    #messageForm { gap: 5px; padding: 6px; }
+    #messageInput { padding-inline: 6px; }
+    #sendMessageButton { padding-inline: 11px; }
+    .bayou-expression-picker {
+        inset-inline-start: 9px;
+        width: min(314px, calc(100% - 18px));
+    }
+}

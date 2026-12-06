@@ -1,5 +1,6 @@
 
 const client = window.supabaseClient;
+const expressions = window.bayouChatExpressions;
 
 const chatroom = document.querySelector(".chatroom");
 const conversationId = new URLSearchParams(window.location.search).get("id");
@@ -354,7 +355,11 @@ function renderMessage(message, sender) {
 
     const text = document.createElement("p");
     text.className = "message-text";
-    text.textContent = message.content;
+    if (expressions) {
+        expressions.renderMessageBody(text, message.content);
+    } else {
+        text.textContent = message.content;
+    }
 
     content.append(header, text);
 
@@ -383,48 +388,69 @@ function renderMessage(message, sender) {
 
 /* SEND MESSAGE */
 
-messageForm.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const content = messageInput.value.trim();
-
-    if (!content || !currentUser) return;
+async function sendConversationMessage(content, draft) {
+    if (!content || !currentUser || sendMessageButton.disabled) return false;
 
     sendMessageButton.disabled = true;
     conversationStatus.textContent = "";
 
-    const { error } = await client
-        .from("messages")
-        .insert({
-            conversation_id: conversationId,
-            sender_id: currentUser.id,
-            content: content
-        });
+    try {
+        try {
+            const { error } = await client
+                .from("messages")
+                .insert({
+                    conversation_id: conversationId,
+                    sender_id: currentUser.id,
+                    content
+                });
 
-    sendMessageButton.disabled = false;
+            if (error) throw error;
+        } catch (error) {
+            console.error("Message could not be sent:", error);
+            conversationStatus.textContent =
+                "Your message couldn't be sent. Please try again.";
+            return false;
+        }
 
-    if (error) {
-        conversationStatus.textContent =
-            "Your message couldn't be sent. Please try again.";
-        return;
+        if (draft !== undefined && messageInput.value === draft) {
+            messageInput.value = "";
+            messageInput.style.height = "auto";
+        }
+
+        try {
+            await loadMessages();
+            await client
+                .from("conversations")
+                .update({ updated_at: new Date().toISOString() })
+                .eq("id", conversationId);
+        } catch (error) {
+            console.error("Message sent, but the conversation could not refresh:", error);
+            conversationStatus.textContent = "Message sent. Reload to refresh the conversation.";
+        }
+
+        return true;
+    } finally {
+        sendMessageButton.disabled = false;
     }
+}
 
-    messageInput.value = "";
-    messageInput.style.height = "auto";
+messageForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const draft = messageInput.value;
+    void sendConversationMessage(draft.trim(), draft);
+});
 
-    await loadMessages();
-
-    await client
-        .from("conversations")
-        .update({ updated_at: new Date().toISOString() })
-        .eq("id", conversationId);
+expressions?.setupPicker({
+    input: messageInput,
+    status: conversationStatus,
+    sendSticker: sendConversationMessage
 });
 
 
 /* ENTER TO SEND, SHIFT + ENTER FOR NEW LINE */
 
 messageInput.addEventListener("keydown", event => {
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
         event.preventDefault();
         messageForm.requestSubmit();
     }

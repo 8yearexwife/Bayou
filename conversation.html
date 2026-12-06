@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bayou | Conversation</title>
     <link rel="stylesheet" href="conversation.css">
+    <link rel="stylesheet" href="chat-expressions.css">
 </head>
 
 <body>
@@ -92,6 +92,17 @@
 
                 <form id="messageForm">
 
+                    <button
+                        id="chatExpressionsToggle"
+                        class="bayou-expression-toggle"
+                        type="button"
+                        aria-label="Emotes and stickers"
+                        aria-controls="chatExpressionsPicker"
+                        aria-expanded="false"
+                    >
+                        <img src="assets/bayou-expressions/grin.png" alt="" width="28" height="28">
+                    </button>
+
                     <textarea
                         id="messageInput"
                         placeholder="Write a message..."
@@ -109,6 +120,15 @@
                     </button>
 
                 </form>
+
+                <section id="chatExpressionsPicker" class="bayou-expression-picker" aria-label="Emotes and stickers" hidden>
+                    <div class="bayou-expression-modes" role="group" aria-label="Expression type">
+                        <button type="button" data-expression-mode="emotes" aria-pressed="true">Emotes</button>
+                        <button type="button" data-expression-mode="stickers" aria-pressed="false">Stickers</button>
+                    </div>
+                    <p id="chatExpressionsHint" class="bayou-expression-hint"></p>
+                    <div id="chatExpressionsGrid" class="bayou-expression-grid"></div>
+                </section>
 
                 <p class="composer-note">
                     Keep it creative. Keep it kind.
@@ -155,6 +175,7 @@
     <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
+    <script src="chat-expressions.js"></script>
     <script src="conversation.js"></script>
 
 </body>
