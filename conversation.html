@@ -105,6 +105,26 @@
 
                 <!-- MESSAGE COMPOSER -->
                 <footer class="message-composer">
+                    <!-- REPLY PREVIEW -->
+
+                <div id="replyPreview" class="reply-preview" hidden>
+
+                    <div class="reply-preview-content">
+                        <strong id="replyUsername"></strong>
+                        <p id="replyContent"></p>
+                    </div>
+
+                    <button
+                        id="cancelReplyButton"
+                        type="button"
+                        aria-label="Cancel reply"
+                        title="Cancel reply"
+                    >
+                        ×
+                        
+                    </button>
+
+                </div>
                 <form id="messageForm">
 
                     <button

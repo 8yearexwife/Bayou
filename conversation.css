@@ -827,3 +827,153 @@ button {
     background: #4B5650;
     color: #F4E9D6;
 }
+
+/* ==========================================
+   BAYOU MESSAGE REPLIES
+========================================== */
+
+.reply-message-button {
+    background: transparent;
+    border: none;
+    color: #789B7D;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.reply-message-button:hover {
+    text-decoration: underline;
+}
+
+
+/* COMPOSER REPLY PREVIEW */
+
+.reply-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #E8EEE3;
+    border-left: 3px solid #789B7D;
+    border-radius: 8px;
+    color: #343B36;
+}
+
+.reply-preview[hidden] {
+    display: none !important;
+}
+
+.reply-preview-content {
+    flex: 1;
+    min-width: 0;
+}
+
+#replyUsername {
+    display: block;
+    font-size: 12px;
+    color: #65866B;
+    margin-bottom: 3px;
+}
+
+#replyContent {
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.8;
+}
+
+#cancelReplyButton {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-size: 21px;
+    color: inherit;
+    cursor: pointer;
+}
+
+#cancelReplyButton:hover {
+    background: #789B7D22;
+}
+
+
+/* QUOTED MESSAGE */
+
+.message-reply-quote {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    padding: 7px 10px;
+    margin-bottom: 7px;
+    background: #789B7D15;
+    border: none;
+    border-left: 3px solid #789B7D;
+    border-radius: 6px;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.message-reply-quote:hover {
+    background: #789B7D30;
+}
+
+.reply-quote-username {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #65866B;
+    margin-bottom: 3px;
+}
+
+.reply-quote-content {
+    font-size: 11px;
+    opacity: 0.75;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* STICKER AND EMOTE PREVIEWS */
+
+.reply-quote-content img,
+#replyContent img {
+    max-width: 40px !important;
+    max-height: 30px !important;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+
+/* ORIGINAL MESSAGE HIGHLIGHT */
+
+.message-highlight {
+    outline: 2px solid #789B7D;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+
+/* DARK MODE */
+
+:root[data-theme="dark"] .reply-preview {
+    background: #414E45;
+    color: #F4E9D6;
+}
+
+:root[data-theme="dark"] .reply-message-button,
+:root[data-theme="dark"] .reply-quote-username,
+:root[data-theme="dark"] #replyUsername {
+    color: #A5C4A5;
+}
+

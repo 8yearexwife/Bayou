@@ -27,6 +27,19 @@ let currentUser = null;
 let currentProfile = null;
 let activeChannel = null;
 let memberProfiles = [];
+let replyingTo = null;
+
+const replyPreview =
+    document.getElementById("replyPreview");
+
+const replyUsername =
+    document.getElementById("replyUsername");
+
+const replyContent =
+    document.getElementById("replyContent");
+
+const cancelReplyButton =
+    document.getElementById("cancelReplyButton");
 
 
 /* STARTUP */
@@ -257,7 +270,7 @@ async function loadConversationSidebar() {
 async function loadMessages() {
     const { data: messages, error } = await client
         .from("messages")
-        .select("id, conversation_id, sender_id, content, created_at, edited_at")
+        .select("id, conversation_id, sender_id, content, created_at, edited_at, reply_to_id")
         .eq("conversation_id", conversationId)
         .order("created_at", { ascending: true });
 
@@ -368,7 +381,12 @@ header.append(username, time, editedLabel);
         text.textContent = message.content;
     }
 
-    content.append(header, text);
+    if (message.reply_to_id) {
+    const quote = createReplyQuote(message.reply_to_id);
+    content.appendChild(quote);
+}
+
+content.append(header, text);
 
     // Delete button appears only on your own messages.
     if (isOwnMessage) {
@@ -398,6 +416,27 @@ actions.append(editButton, deleteButton);
         content.appendChild(actions);
     }
 
+    /* REPLY BUTTON */
+
+let replyActions = content.querySelector(".message-actions");
+
+if (!replyActions) {
+    replyActions = document.createElement("div");
+    replyActions.className = "message-actions";
+    content.appendChild(replyActions);
+}
+
+const replyButton = document.createElement("button");
+
+replyButton.type = "button";
+replyButton.className = "reply-message-button";
+replyButton.textContent = "Reply";
+
+replyButton.addEventListener("click", () => {
+    selectReply(message, sender);
+});
+
+replyActions.prepend(replyButton);
     wrapper.append(avatar, content);
     messageList.appendChild(wrapper);
 }
@@ -409,17 +448,19 @@ async function sendConversationMessage(content, draft) {
     if (!content || !currentUser || sendMessageButton.disabled) return false;
 
     sendMessageButton.disabled = true;
-    conversationStatus.textContent = "";
+conversationStatus.textContent = "";
 
+const pendingReply = replyingTo;
     try {
         try {
             const { error } = await client
                 .from("messages")
-                .insert({
-                    conversation_id: conversationId,
-                    sender_id: currentUser.id,
-                    content
-                });
+               .insert({
+                conversation_id: conversationId,
+                sender_id: currentUser.id,
+                content,
+                reply_to_id: pendingReply?.id || null
+            });
 
             if (error) throw error;
         } catch (error) {
@@ -429,6 +470,9 @@ async function sendConversationMessage(content, draft) {
             return false;
         }
 
+if (replyingTo === pendingReply) {
+    clearReply();
+}
         if (draft !== undefined && messageInput.value === draft) {
             messageInput.value = "";
             messageInput.style.height = "auto";
@@ -973,3 +1017,207 @@ async function editMessage(message, wrapper) {
     });
 
 }
+
+/* ==========================================
+   BAYOU MESSAGE REPLIES
+========================================== */
+
+
+/* SELECT MESSAGE TO REPLY TO */
+
+function selectReply(message, sender) {
+
+    replyingTo = {
+        id: message.id,
+        username: sender?.username || "Bayou member",
+        content: message.content
+    };
+
+    replyUsername.textContent =
+        `Replying to @${replyingTo.username}`;
+
+    renderReplyPreview(
+        replyContent,
+        replyingTo.content
+    );
+
+    replyPreview.hidden = false;
+
+    messageInput.placeholder = "Write a reply...";
+
+    messageInput.focus();
+
+}
+
+
+/* RENDER PREVIEW */
+
+function renderReplyPreview(element, content) {
+
+    element.replaceChildren();
+
+    if (expressions) {
+        expressions.renderMessageBody(
+            element,
+            content || ""
+        );
+    } else {
+        element.textContent = content || "";
+    }
+
+}
+
+
+/* CANCEL REPLY */
+
+function clearReply() {
+
+    replyingTo = null;
+
+    replyPreview.hidden = true;
+
+    replyUsername.textContent = "";
+
+    replyContent.replaceChildren();
+
+    messageInput.placeholder = "Write a message...";
+
+}
+
+cancelReplyButton.addEventListener(
+    "click",
+    clearReply
+);
+
+
+/* PRESS ESCAPE TO CANCEL */
+
+messageInput.addEventListener("keydown", event => {
+
+    if (event.key === "Escape" && replyingTo) {
+
+        event.preventDefault();
+
+        clearReply();
+
+    }
+
+});
+
+
+/* CREATE QUOTED MESSAGE */
+
+function createReplyQuote(messageId) {
+
+    const quote = document.createElement("button");
+
+    quote.type = "button";
+    quote.className = "message-reply-quote";
+    quote.dataset.replyTo = messageId;
+
+    const username = document.createElement("strong");
+    username.className = "reply-quote-username";
+    username.textContent = "Loading reply...";
+
+    const preview = document.createElement("div");
+    preview.className = "reply-quote-content";
+
+    quote.append(username, preview);
+
+    quote.addEventListener("click", () => {
+
+        jumpToMessage(messageId);
+
+    });
+
+    void loadReplyQuote(
+        messageId,
+        username,
+        preview
+    );
+
+    return quote;
+
+}
+
+
+/* LOAD ORIGINAL MESSAGE */
+
+async function loadReplyQuote(
+    messageId,
+    username,
+    preview
+) {
+
+    const { data: original, error } = await client
+        .from("messages")
+        .select("id, sender_id, content")
+        .eq("id", messageId)
+        .eq("conversation_id", conversationId)
+        .maybeSingle();
+
+    if (error || !original) {
+
+        username.textContent =
+            "Message unavailable";
+
+        preview.textContent =
+            "The original message could not be loaded.";
+
+        return;
+
+    }
+
+    const sender = memberProfiles.find(
+        profile => profile.id === original.sender_id
+    );
+
+    username.textContent =
+        `@${sender?.username || "Bayou member"}`;
+
+    renderReplyPreview(
+        preview,
+        original.content
+    );
+
+}
+
+
+/* JUMP TO ORIGINAL MESSAGE */
+
+function jumpToMessage(messageId) {
+
+    const original = messageList.querySelector(
+        `[data-message-id="${CSS.escape(String(messageId))}"]`
+    );
+
+    if (!original) {
+
+        conversationStatus.textContent =
+            "The original message is no longer available here.";
+
+        return;
+
+    }
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    original.scrollIntoView({
+        behavior: reducedMotion ? "instant" : "smooth",
+        block: "center"
+    });
+
+    original.classList.add("message-highlight");
+
+    setTimeout(() => {
+
+        original.classList.remove(
+            "message-highlight"
+        );
+
+    }, 2000);
+
+}
+
