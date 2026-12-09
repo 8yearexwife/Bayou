@@ -86,10 +86,25 @@
                 </div>
             </section>
 
+                <!-- TYPING INDICATOR -->
+                <div id="typingIndicator"
+                    class="typing-indicator"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
 
-            <!-- MESSAGE COMPOSER -->
-            <footer class="message-composer">
+                    <div class="typing-dots" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
 
+                    <span id="typingText"></span>
+
+                </div>
+
+                <!-- MESSAGE COMPOSER -->
+                <footer class="message-composer">
                 <form id="messageForm">
 
                     <button

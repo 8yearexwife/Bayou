@@ -55,9 +55,11 @@ async function startConversationPage() {
     currentProfile = profile;
 
     await loadConversation();
-    await loadConversationSidebar();
-    await loadMessages();
-    subscribeToMessages();
+await loadConversationSidebar();
+await loadMessages();
+subscribeToMessages();
+
+setupTypingIndicator().catch(console.error);
 }
 
 
@@ -582,3 +584,223 @@ async function deleteMessage(messageId, messageElement) {
 
     messageElement.remove();
 }
+
+/* ==========================================
+   BAYOU REALTIME TYPING INDICATORS
+========================================== */
+
+const typingIndicator =
+    document.getElementById("typingIndicator");
+
+const typingText =
+    document.getElementById("typingText");
+
+let typingChannel = null;
+let typingConnected = false;
+let typingTimer = null;
+let lastTypingBroadcast = 0;
+let isTyping = false;
+
+const typingUsers = new Map();
+
+
+/* DISPLAY TYPING USERS */
+
+function renderTypingUsers() {
+
+    const names = [...typingUsers.values()]
+        .map(user => user.username);
+
+    typingIndicator.hidden = names.length === 0;
+
+    if (names.length === 0) {
+        typingText.textContent = "";
+    } else if (names.length === 1) {
+        typingText.textContent =
+            `@${names[0]} is typing...`;
+    } else if (names.length === 2) {
+        typingText.textContent =
+            `@${names[0]} and @${names[1]} are typing...`;
+    } else {
+        typingText.textContent =
+            `${names.length} people are typing...`;
+    }
+}
+
+
+/* REMOVE TYPING USER */
+
+function removeTypingUser(userId) {
+
+    const user = typingUsers.get(userId);
+
+    if (user) {
+        clearTimeout(user.timeout);
+    }
+
+    typingUsers.delete(userId);
+
+    renderTypingUsers();
+}
+
+
+/* CONNECT TYPING CHANNEL */
+
+async function setupTypingIndicator() {
+
+    if (
+        !currentUser ||
+        !conversationId ||
+        !typingIndicator ||
+        !typingText ||
+        !memberProfiles.some(
+            profile => profile.id === currentUser.id
+        )
+    ) return;
+
+    await client.realtime.setAuth();
+
+    typingChannel = client.channel(
+        `typing-${conversationId}`,
+        {
+            config: {
+                private: true,
+                broadcast: {
+                    self: false
+                }
+            }
+        }
+    );
+
+    typingChannel.on(
+        "broadcast",
+        { event: "typing" },
+        ({ payload }) => {
+
+            if (
+                !payload?.userId ||
+                payload.userId === currentUser.id
+            ) return;
+
+            const profile = memberProfiles.find(
+                member => member.id === payload.userId
+            );
+
+            if (!profile) return;
+
+            removeTypingUser(payload.userId);
+
+            if (payload.typing !== true) return;
+
+            const timeout = setTimeout(() => {
+                removeTypingUser(payload.userId);
+            }, 3000);
+
+            typingUsers.set(payload.userId, {
+                username: profile.username || "Bayou member",
+                timeout
+            });
+
+            renderTypingUsers();
+        }
+    );
+
+    typingChannel.subscribe(status => {
+
+        typingConnected = status === "SUBSCRIBED";
+
+        if (typingConnected) {
+            console.log("Bayou typing connected.");
+        } else if (status === "CHANNEL_ERROR") {
+            console.error("Bayou typing connection failed.");
+        }
+
+    });
+}
+
+
+/* BROADCAST TYPING ACTIVITY */
+
+function broadcastTyping(typing) {
+
+    if (!typingChannel || !typingConnected) return;
+
+    void typingChannel.send({
+        type: "broadcast",
+        event: "typing",
+        payload: {
+            userId: currentUser.id,
+            typing
+        }
+    }).catch(console.error);
+}
+
+
+/* STOP TYPING */
+
+function stopTyping() {
+
+    clearTimeout(typingTimer);
+
+    if (isTyping) {
+        broadcastTyping(false);
+    }
+
+    isTyping = false;
+    lastTypingBroadcast = 0;
+}
+
+
+/* DETECT INPUT */
+
+messageInput.addEventListener("input", () => {
+
+    if (!typingConnected) return;
+
+    if (!messageInput.value.trim()) {
+        stopTyping();
+        return;
+    }
+
+    const now = Date.now();
+
+    if (!isTyping || now - lastTypingBroadcast >= 1000) {
+
+        broadcastTyping(true);
+
+        lastTypingBroadcast = now;
+        isTyping = true;
+    }
+
+    clearTimeout(typingTimer);
+
+    typingTimer = setTimeout(() => {
+        stopTyping();
+    }, 3000);
+
+});
+
+
+/* STOP WHEN SENDING OR LEAVING */
+
+messageForm.addEventListener("submit", stopTyping);
+
+messageInput.addEventListener("blur", stopTyping);
+
+window.addEventListener("pagehide", () => {
+
+    stopTyping();
+
+    typingConnected = false;
+
+    if (typingChannel) {
+        client.removeChannel(typingChannel);
+    }
+
+    typingUsers.forEach(user => {
+        clearTimeout(user.timeout);
+    });
+
+    typingUsers.clear();
+
+});
