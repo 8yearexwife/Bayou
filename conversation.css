@@ -730,3 +730,100 @@ button {
         animation: none;
     }
 }
+
+/* ==================================
+   BAYOU MESSAGE EDITING
+================================== */
+
+.edit-message-button {
+    background: transparent;
+    border: none;
+    color: #789B7D;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.edit-message-button:hover {
+    text-decoration: underline;
+}
+
+.edited-label {
+    font-size: 10px;
+    opacity: 0.55;
+    font-style: italic;
+}
+
+.message-edit-box {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.message-edit-input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #A5B9A5;
+    border-radius: 9px;
+    background: #FFFDF8;
+    color: #343B36;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+}
+
+.message-edit-input:focus {
+    border-color: #789B7D;
+}
+
+.message-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.save-edit-button,
+.cancel-edit-button {
+    border: none;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.save-edit-button {
+    background: #789B7D;
+    color: white;
+}
+
+.cancel-edit-button {
+    background: #E8E5DC;
+    color: #343B36;
+}
+
+.message-actions[hidden],
+.message-text[hidden],
+.edited-label[hidden] {
+    display: none !important;
+}
+
+:root[data-theme="dark"] .message-edit-input {
+    background: #303633;
+    color: #F4E9D6;
+    border-color: #4B5650;
+}
+
+:root[data-theme="dark"] .edit-message-button {
+    color: #A5C4A5;
+}
+
+:root[data-theme="dark"] .cancel-edit-button {
+    background: #4B5650;
+    color: #F4E9D6;
+}

@@ -257,7 +257,7 @@ async function loadConversationSidebar() {
 async function loadMessages() {
     const { data: messages, error } = await client
         .from("messages")
-        .select("id, conversation_id, sender_id, content, created_at")
+        .select("id, conversation_id, sender_id, content, created_at, edited_at")
         .eq("conversation_id", conversationId)
         .order("created_at", { ascending: true });
 
@@ -353,7 +353,12 @@ function renderMessage(message, sender) {
         minute: "2-digit"
     });
 
-    header.append(username, time);
+   const editedLabel = document.createElement("span");
+editedLabel.className = "edited-label";
+editedLabel.textContent = "· edited";
+editedLabel.hidden = !message.edited_at;
+
+header.append(username, time, editedLabel);
 
     const text = document.createElement("p");
     text.className = "message-text";
@@ -379,7 +384,17 @@ function renderMessage(message, sender) {
             deleteMessage(message.id, wrapper);
         });
 
-        actions.appendChild(deleteButton);
+        const editButton = document.createElement("button");
+
+editButton.type = "button";
+editButton.className = "edit-message-button";
+editButton.textContent = "Edit";
+
+editButton.addEventListener("click", () => {
+    editMessage(message, wrapper);
+});
+
+actions.append(editButton, deleteButton);
         content.appendChild(actions);
     }
 
@@ -499,6 +514,41 @@ function subscribeToMessages() {
                 scrollToBottom();
             }
         )
+        .on(
+    "postgres_changes",
+    {
+        event: "UPDATE",
+        schema: "public",
+        table: "messages",
+        filter: `conversation_id=eq.${conversationId}`
+    },
+    payload => {
+
+        const updatedMessage = payload.new;
+
+        const existingMessage = messageList.querySelector(
+            `[data-message-id="${updatedMessage.id}"]`
+        );
+
+        if (!existingMessage) return;
+
+        // Preserve an editor that is currently open.
+        if (existingMessage.querySelector(".message-edit-box")) {
+            return;
+        }
+
+        const sender = memberProfiles.find(
+            profile => profile.id === updatedMessage.sender_id
+        );
+
+        renderMessage(updatedMessage, sender);
+
+        const replacement = messageList.lastElementChild;
+
+        existingMessage.replaceWith(replacement);
+
+    }
+)
         .subscribe((status) => {
             if (status === "SUBSCRIBED") {
                 console.log("Bayou live messaging connected.");
@@ -804,3 +854,122 @@ window.addEventListener("pagehide", () => {
     typingUsers.clear();
 
 });
+
+/* ==================================
+   BAYOU MESSAGE EDITING
+================================== */
+
+async function editMessage(message, wrapper) {
+
+    if (message.sender_id !== currentUser.id) return;
+
+    if (wrapper.querySelector(".message-edit-box")) return;
+
+    const messageText = wrapper.querySelector(".message-text");
+    const actions = wrapper.querySelector(".message-actions");
+
+    const editor = document.createElement("div");
+    editor.className = "message-edit-box";
+
+    const input = document.createElement("textarea");
+
+    input.className = "message-edit-input";
+    input.value = message.content;
+    input.maxLength = 5000;
+    input.rows = 3;
+
+    const buttons = document.createElement("div");
+    buttons.className = "message-edit-actions";
+
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "save-edit-button";
+    save.textContent = "Save";
+
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "cancel-edit-button";
+    cancel.textContent = "Cancel";
+
+    buttons.append(save, cancel);
+    editor.append(input, buttons);
+
+    messageText.hidden = true;
+    actions.hidden = true;
+
+    messageText.after(editor);
+
+    input.focus();
+
+    function closeEditor() {
+        editor.remove();
+        messageText.hidden = false;
+        actions.hidden = false;
+    }
+
+    cancel.addEventListener("click", closeEditor);
+
+    save.addEventListener("click", async () => {
+
+        const newContent = input.value.trim();
+
+        if (!newContent) {
+            input.focus();
+            return;
+        }
+
+        if (newContent === message.content) {
+            closeEditor();
+            return;
+        }
+
+        save.disabled = true;
+        cancel.disabled = true;
+        save.textContent = "Saving...";
+
+        const { data, error } = await client
+            .from("messages")
+            .update({
+                content: newContent,
+                edited_at: new Date().toISOString()
+            })
+            .eq("id", message.id)
+            .eq("sender_id", currentUser.id)
+            .eq("conversation_id", conversationId)
+            .select()
+            .single();
+
+        if (error || !data) {
+
+            conversationStatus.textContent =
+                "Couldn't edit your message.";
+
+            save.disabled = false;
+            cancel.disabled = false;
+            save.textContent = "Save";
+
+            return;
+        }
+
+        Object.assign(message, data);
+
+        messageText.replaceChildren();
+
+        if (expressions) {
+            expressions.renderMessageBody(
+                messageText,
+                data.content
+            );
+        } else {
+            messageText.textContent = data.content;
+        }
+
+        wrapper.querySelector(".edited-label").hidden = false;
+
+        conversationStatus.textContent = "";
+
+        closeEditor();
+
+    });
+
+}
