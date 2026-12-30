@@ -53,7 +53,7 @@
             text-align: center;
         }
 
-        .login-card:has(#resetPasswordForm:not([hidden])) > :is(h2, .divider, .signup-link) {
+        .login-card:has(#resetPasswordForm:not([hidden])) > :is(h2, .divider, .google-button, .signup-link) {
             display: none;
         }
 
@@ -94,25 +94,23 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
+    <link rel="stylesheet" href="bayou-ui.css">
 </head>
 
-<body>
+<body data-page="index">
 
     <main class="auth-container">
 
         <!-- Brand -->
-        <header class="brand">
-            <h1 class="logo">bayou 🐊</h1>
-
-            <p class="tagline">
-                Meet anons, make friends.
-            </p>
-        </header>
+        <div class="marsh">
+            <span class="reed-logo"><svg viewBox="0 0 54 36" aria-hidden="true"><path fill="currentColor" d="M2 19Q2 11 10 14L17 15Q20 3 30 8Q40 0 45 13L52 12 49 19 54 21Q45 34 25 31Q2 30 2 19Z"/><g fill="#ffe7a9"><circle cx="25" cy="14" r="3"/><circle cx="37" cy="12" r="3"/><circle cx="8" cy="18" r="1.5"/></g><path d="M7 24Q26 28 39 20" stroke="#ffe7a9" stroke-width="2" fill="none"/></svg>bayou</span>
+            <div class="motto">Meet artists. <br>Make friends.</div>
+        </div>
 
         <!-- Login -->
         <section class="login-card">
 
-            <h2>Welcome back!</h2>
+            <h2>Welcome back</h2>
 
            
 
@@ -205,7 +203,7 @@
                 type="button"
                 class="google-button"
                 id="googleLogin">
-                G Continue with Google
+                Continue with Google
             </button>
 
             <!-- Signup -->
@@ -216,9 +214,7 @@
 
         </section>
 
-        <footer>
-            Find your people. Make yourself at home.
-        </footer>
+        
 
     </main>
 

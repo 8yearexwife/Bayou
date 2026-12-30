@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Bayou — shared colors and typography */
+:root {
+  --paper:#fffdf6; --water:#f4f1e5; --wash:#e7eee3; --ink:#203d32;
+  --leaf:#326449; --quiet:#586d60; --line:#d9e0d3; --on-leaf:#fffdf4;
+  --depth:0 8px 28px #132f2210;
+  --ui:'Poppins',system-ui,sans-serif;
+  --display:bold 30px/1.14 Georgia,serif;
+  --dusk:url("assets/bayou-cypress.webp") left 52% / auto 160% no-repeat,
+    radial-gradient(circle at 73% 42%,#ffedaf 0 26px,#ffc76236 27px,transparent 90px),
+    linear-gradient(160deg,#122e2b,#355849 70%,#17362f);
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --paper:#37423c; --water:#303633; --wash:#445449; --ink:#fff4db;
+  --leaf:#c4e3b3; --quiet:#c1d1c3; --line:#526359; --on-leaf:#173a28;
+}
+html body[data-page] {
+  font:14px/1.55 var(--ui);
+  color:var(--ink); background:var(--water); padding:0;
+  --chat-display:Georgia,serif; --chat-font:var(--ui);
+}
+body[data-page] :is(button,input,textarea,select,h1,h2,h3) {font-family:var(--ui)}
+body[data-page] :focus-visible {outline:3px solid #cb942f;outline-offset:3px}
+body[data-page] button {cursor:pointer}
+body[data-page] button:disabled {cursor:default}
+body[data-page] button:enabled:hover {filter:brightness(.94)}
+body[data-page] .bayou-backdrop {--bayou-art-opacity:.32}
+[data-theme=dark] body[data-page] .bayou-backdrop {--bayou-art-opacity:.58}
+
+/* Navigation */
+.reed-logo {
+  display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+  font:bold italic 32px/1 Georgia,serif;letter-spacing:-2px;color:#ffeebd;
+}
+.reed-logo svg {width:1.28em;color:#b9d58e}
+.reed-bar, .reed-bar nav, .reed-bar nav a, .reed-tools {
+  display:flex;align-items:center;gap:6px;
+}
+.reed-bar {
+  position:relative;z-index:20;justify-content:space-between;
+  padding:12px max(3vw,calc((100% - 1180px)/2));
+  background:#183e32;color:#fff6dc;box-shadow:var(--depth);
+}
+.reed-bar a {text-decoration:none}
+.reed-bar nav a, .reed-bar .reed-tools > button, .reed-bar #notificationButton {
+  font:500 13px var(--ui);border:0;background:none;color:inherit;
+  border-radius:12px;padding:10px 13px;min-height:40px;white-space:nowrap;
+}
+.reed-bar nav a svg, .reed-bar #notificationButton svg {width:18px;height:18px}
+.reed-bar nav a:hover, .reed-bar .reed-tools > button:hover, .reed-bar #notificationButton:hover {background:#ffffff18}
+.reed-bar nav a[aria-current] {background:#d5e7b3;color:#17392c;font-weight:600}
+.reed-bar .reed-tools #logoutButton {border:1px solid #ffffff45}
+.reed-bar #notificationButton, .reed-bar .reed-tools #themeToggle {
+  display:grid;place-items:center;width:40px;padding:0;font-size:17px;color:#fff1c7;
+}
+.reed-bar #notificationPanel {color:var(--ink);background:var(--paper)}
+body[data-page] :is(.dashboard,.friends-container,.profile-container,.roulette-container),
+body.bayou-chats main.chat-main {
+  width:calc(100% - 36px);margin:30px auto 70px;padding-block:0;
+}
+body[data-page] :is(.post-creator,.post-card,.friends-section,.requests-section,.discover-section,
+.profile-header,.profile-tabs,.profile-panel,.roulette-container,.chat-list) {
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--depth);
+}
+body[data-page] :is(.feed-header h2,.page-heading h1,.chat-heading h1,#profileUsername,#rouletteLobby h1,.discover-header h2) {
+  font:var(--display);letter-spacing:-1px;color:var(--ink);
+}
+body[data-page] :is(#createPost,.profile-action-button,.profile-tab.active,#spinButton,
+#sendMessageButton,.auth-button,.signup-button,.discover-search-form button,#startConversationButton) {
+  background:var(--leaf);color:var(--on-leaf);border:0;border-radius:12px;
+  font-size:14px;font-weight:600;min-height:42px;padding:10px 20px;
+}
+body[data-page] :is(.form-group input,#postContent,#discoverSearch,#messageInput,#bioInput) {
+  background:var(--water);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+}
+body[data-page] :is(input,textarea)::placeholder {color:var(--quiet);opacity:1}
+
+/* The front porch */
+html body:is([data-page=index],[data-page=signup]) {
+  background:radial-gradient(ellipse at top,#42644f,#142f29 90%);
+  display:grid;place-items:center;min-height:100dvh;padding:24px;
+}
+body[data-page] :is(.auth-container,.signup-container) {
+  display:grid;grid-template-columns:1.05fr 1fr;min-height:0;
+  width:min(930px,100%);max-width:none;padding:0;overflow:hidden;
+  border-radius:26px;background:var(--paper);box-shadow:0 30px 80px #071d1966;
+}
+body[data-page] :is(.login-card,.signup-card) {
+  padding:clamp(26px,4vw,50px);max-width:none;box-shadow:none;min-width:0;
+}
+body[data-page] .signup-container {align-items:stretch}
+.marsh {
+  padding:38px;background:url("assets/bayou-cypress.webp") left center/cover no-repeat,
+    radial-gradient(circle at 70% 28%,#ffedb9 0 46px,#ffda8040 47px,transparent 128px),
+    linear-gradient(#132e2c,#416654 58%,#152f29);
+  display:flex;flex-direction:column;justify-content:space-between;color:#fff1c6;
+}
+.marsh .reed-logo {font-size:46px}
+.motto {font:italic bold clamp(34px,4vw,52px)/1.07 Georgia,serif;letter-spacing:-2px;text-shadow:0 2px 12px #122e25}
+body[data-page] :is(.login-card h2,.signup-card h1) {font:var(--display);text-align:left;margin-bottom:18px;color:var(--ink)}
+body[data-page] .signup-card .subtitle {text-align:left;margin:-10px 0 18px}
+body[data-page] :is(.auth-links,.signup-link,.login-link) a {color:var(--leaf);font-weight:600}
+body[data-page] .google-button {border-radius:12px;color:var(--ink);background:transparent;border:1px solid var(--line)}
+body[data-page] .login-card:has(#resetPasswordForm:not([hidden])) > .google-button {display:none}
+
+/* Writing and browsing */
+html body[data-page] .dashboard {background:none;padding:0;max-width:1100px}
+body[data-page] .post-creator {display:grid;grid-template-columns:32% 1fr;overflow:hidden;padding:0}
+body[data-page] .creator-header {
+  background:var(--dusk);padding:26px;display:flex;flex-direction:column;justify-content:end;margin:0;
+}
+body[data-page] .creator-header h2 {font:var(--display);color:#fff1c8;text-shadow:0 1px 5px #122d23}
+body[data-page] .creator-header p {color:#fff9e3;margin-top:6px}
+.compose-fields {padding:20px;min-width:0}
+body[data-page] #postContent {font:14px var(--ui);padding:14px;min-height:82px}
+body[data-page] .upload-button {background:var(--wash);color:var(--ink);border-radius:12px;padding:10px 14px}
+body[data-page] #createPost {min-width:94px}
+.feed-header {display:flex;align-items:center;justify-content:space-between}
+.feed-header a {color:var(--leaf);text-decoration:none;font-weight:600}
+body[data-page] .post-caption {color:var(--ink);line-height:1.65}
+body[data-page] .post-author {color:var(--leaf)}
+body[data-page] .masonry-grid {column-gap:20px}
+body[data-page] .post-card {margin-bottom:20px;overflow-wrap:anywhere}
+
+/* People */
+body[data-page] .friends-container {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1020px}
+.friends-container :is(.page-heading,.discover-section) {grid-column:1/-1}
+body[data-page] .friends-container > section {margin:0;text-align:left}
+body[data-page] :is(.friends-section,.requests-section,.discover-section) {padding:22px}
+body[data-page] :is(.section-heading h2,.profile-tab:not(.active),.friend-count,.section-heading p,.discover-description,.empty-state p,.discover-title,#profileBio,.subtitle,.roulette-note,#rouletteStatus) {color:var(--ink)}
+body[data-page] :is(.empty-state,.friend-card,.request-card,.discover-card,.count-badge) {background:var(--wash);color:var(--ink);border-color:var(--line)}
+body[data-page] .discover-header span {display:none}
+body[data-page] .profile-banner {background:var(--dusk)}
+body[data-page] .profile-tabs {padding:6px;gap:4px;overflow-x:auto}
+body[data-page] .profile-tab {border-radius:12px;background:transparent;border:none}
+body[data-page] .roulette-container {padding:26px;max-width:510px}
+body[data-page] .roulette-container:has(#rouletteChat:not([hidden])) {max-width:680px}
+
+/* Inbox and full-screen conversation */
+body.bayou-chats main.chat-main {max-width:800px}
+body.bayou-chats .chat-heading {background:var(--dusk);padding:30px;border-radius:20px;min-height:145px}
+body.bayou-chats .chat-heading :is(h1,p) {color:#fff1cb;text-shadow:0 1px 6px #153829}
+body.bayou-chats #startConversationButton {background:#d5e7b3;color:#19382b;white-space:nowrap}
+body[data-page] .chatroom {height:100dvh;gap:12px;padding:12px}
+body[data-page] .chatroom :is(.conversation-sidebar,.members-sidebar,.chat-main,.chat-header,.message-composer) {
+  background:var(--paper);color:var(--ink);border-color:var(--line);
+}
+body[data-page] .sidebar-header .reed-logo {color:var(--ink);font-size:27px}
+.sidebar-header .reed-logo svg {color:#729360}
+body[data-page] .chatroom .message-area {background:var(--water)}
+body[data-page] .chatroom .message-text {background:var(--paper);color:var(--ink);box-shadow:var(--depth)}
+body[data-page] .chatroom .own-message .message-text {background:var(--leaf);color:var(--on-leaf)}
+body[data-page] .chatroom :is(.conversation-heading h1,.members-header h2,.sidebar-label,.back-link,.message-meta,.composer-note) {color:var(--ink)}
+
+@media(max-width:940px) {
+  .reed-bar {padding:10px 16px}
+  .reed-bar nav a {padding:10px 8px}
+  .reed-bar nav a svg {display:none}
+}
+@media(max-width:760px) {
+  .reed-bar nav {
+    position:fixed;bottom:0;left:0;right:0;background:#183e32;justify-content:space-evenly;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;
+  }
+  .reed-bar nav a {flex-direction:column;gap:2px;font-size:11px;flex:1;padding:7px 2px}
+  .reed-bar nav a svg {display:block}
+  .reed-bar #notificationPanel {position:fixed;top:62px;right:10px;width:min(350px,100% - 20px)}
+  .reed-logo {font-size:27px}
+  .reed-tools {gap:2px}
+  .reed-bar .reed-tools #logoutButton {font-size:12px;padding:8px}
+  body:has(.reed-bar) {padding-bottom:calc(42px + env(safe-area-inset-bottom))}
+  body[data-page] :is(.dashboard,.profile-container,.friends-container,.roulette-container),body.bayou-chats main.chat-main {
+    margin-top:16px;width:calc(100% - 24px);
+  }
+  body[data-page] :is(.friends-container,.post-creator) {grid-template-columns:minmax(0,1fr)}
+  body[data-page] .creator-header,body.bayou-chats .chat-heading {padding:18px;min-height:108px}
+  body[data-page] .creator-header h2,body.bayou-chats .chat-heading h1 {font-size:25px}
+  .compose-fields {padding:14px}
+  body[data-page] #createPost {min-width:70px}
+  body[data-page] .chatroom {padding:0;gap:0}
+  body[data-page] :is(#sendMessageButton,#startConversationButton,.profile-tab.active) {padding:9px 12px}
+  body[data-page] :is(.auth-container,.signup-container) {grid-template-columns:100%;max-width:450px}
+  html body:is([data-page=index],[data-page=signup]) {padding:14px}
+  .marsh {padding:26px;background:var(--dusk);min-height:120px;justify-content:center}
+  .marsh .reed-logo {font-size:36px}
+  .motto {font:italic 17px Georgia,serif;letter-spacing:0;margin-top:6px}
+  .motto br {display:none}
+
+  body[data-page] :is(.form-group input,#postContent,#discoverSearch,#messageInput,#bioInput) {font-size:16px}
+}
+
+/* Keep text legible above the illustrated surfaces in either theme. */
+html .reed-bar .reed-tools #logoutButton {color:#fff4d8;background:transparent}
+html body[data-page=chat] .chat-heading :is(h1,p,#usernameDisplay) {color:#fff1cb}
+html body[data-page] .chatroom :is(.chatroom-welcome,.chatroom-welcome h2,.chatroom-welcome p,.conversation-heading p,.sidebar-loading) {color:var(--quiet)}
+html body[data-page] #messageForm {background:var(--wash);border-color:var(--line)}
+html body[data-page] .profile-tabs .profile-tab.active {color:var(--on-leaf)}
+html body[data-page] .profile-banner .banner-edit-button {background:var(--paper);color:var(--ink)}
+html body[data-page] .creator-actions .upload-button {background:var(--wash);color:var(--ink)}
+html body[data-page] .post-card > :is(.post-caption,.post-author,.post-actions) {padding-inline:16px}
+html body[data-page] .post-card > .post-caption {padding-top:15px;font-size:14px}
+html body[data-page] .post-card > .post-actions {padding-bottom:12px}
+html body[data-page] .post-author a {color:var(--leaf)}
+@media(max-width:500px) {
+  body[data-page] .masonry-grid {column-count:1}
+  body[data-page] .profile-tabs {justify-content:safe center}
+}
+body[data-page] .marsh .reed-logo {text-shadow:0 2px 8px #0f2d24}
+body[data-page] .marsh .reed-logo svg {filter:drop-shadow(0 2px 4px #0f2d24)}
+body[data-page] .chat-heading > div {min-width:0}
+@media(max-width:500px) {
+  html body[data-page=chat] .chat-heading {background:url("assets/bayou-cypress.webp") left center/auto 155% no-repeat,linear-gradient(125deg,#17372e,#3e624b)}
+}
